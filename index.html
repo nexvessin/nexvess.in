@@ -251,7 +251,17 @@ body{background:#faf9fb;color:var(--ink)}
 </style>
 
 <style>.aboutLogoFill img{display:block;width:100%;height:100%;object-fit:cover!important}</style>
-<style>.top{display:block!important;position:relative!important;top:auto!important;z-index:20;background:#26003D!important;color:#fff!important;text-align:center;min-height:36px;padding:10px 12px}.nav{position:relative!important;top:auto!important;left:auto!important;width:100%;z-index:20!important;background:#26003D!important;color:#fff!important;backdrop-filter:none;border-bottom:1px solid rgba(255,255,255,.2)!important}.nav .navin{background:#26003D!important}.nav .centerBrand{color:#fff!important}.nav .links a{color:#fff!important}.nav .iconbtn{background:#42145e!important;border-color:rgba(255,255,255,.28)!important;color:#fff!important}.trackNav{padding:0 12px;height:42px;border:1px solid var(--line);background:#fff;border-radius:12px;font-weight:700;color:var(--d)}.trackModal,.successModal{position:fixed;inset:0;background:rgba(20,7,25,.75);z-index:10020;display:none;align-items:center;justify-content:center;padding:16px}.trackModal.open,.successModal.open{display:flex}.trackCard,.successCard{width:min(460px,100%);background:#fff;border-radius:22px;padding:22px;max-height:90vh;overflow:auto}.trackCard input{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;margin:7px 0}.trackResult{margin-top:14px;padding:14px;border-radius:14px;background:#f8f3fc;line-height:1.7}.successCard{text-align:center}.successCode{font-size:21px;font-weight:800;letter-spacing:2px;color:var(--d);padding:12px;background:var(--lav);border-radius:12px;word-break:break-all}</style>
+<style>.top{display:block!important;position:relative!important;top:auto!important;z-index:20;background:#26003D!important;color:#fff!important;text-align:center;min-height:36px;padding:10px 12px}.nav{position:relative!important;top:auto!important;left:auto!important;width:100%;z-index:20!important;background:#26003D!important;color:#fff!important;backdrop-filter:none;border-bottom:1px solid rgba(255,255,255,.2)!important}.nav .navin{background:#26003D!important}.nav .centerBrand{color:#fff!important}.nav .links a{color:#fff!important}.nav .iconbtn{background:#42145e!important;border-color:rgba(255,255,255,.28)!important;color:#fff!important}.trackNav{padding:0 12px;height:42px;border:1px solid var(--line);background:#fff;border-radius:12px;font-weight:700;color:var(--d)}.trackModal,.successModal{position:fixed;inset:0;background:rgba(20,7,25,.75);z-index:10020;display:none;align-items:center;justify-content:center;padding:16px}.trackModal.open,.successModal.open{display:flex}.trackCard,.successCard{width:min(460px,100%);background:#fff;border-radius:22px;padding:22px;max-height:90vh;overflow:auto}.trackCard input{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;margin:7px 0}.trackResult{margin-top:14px;padding:14px;border-radius:14px;background:#f8f3fc;line-height:1.7}.successCard{text-align:center}.successCode{font-size:21px;font-weight:800;letter-spacing:2px;color:var(--d);padding:12px;background:var(--lav);border-radius:12px;word-break:break-all}
+/* Marketplace-style purchase actions */
+.productActions,.comboActions{display:grid;grid-template-columns:1fr 1fr 42px;gap:7px;align-items:center}
+.productActions .add,.comboActions .add{min-width:0;padding:11px 6px;font-size:12px}
+.buyNow{width:100%;min-width:0;padding:11px 7px;border-radius:12px;background:#26003D;color:#fff;font-weight:800;font-size:12px;border:1px solid #26003D}
+.buyNow:hover{background:#4b1377}
+.combo .buyNow{background:#dcb8ff;color:#26003D;border-color:#dcb8ff}
+.combo .buyNow:hover{background:#fff}
+.productActions .iconbtn,.comboActions .iconbtn{width:42px;height:42px}
+@media(max-width:560px){.productActions,.comboActions{grid-template-columns:1fr 1fr 36px;gap:5px}.productActions .iconbtn,.comboActions .iconbtn{width:36px;height:40px}.productActions .add,.comboActions .add,.buyNow{font-size:10px;padding:10px 4px}}
+</style>
 </head>
 <body>
 <div class="top"><span id="storeTagline">Kitchen Essentials, Made Better</span> · <span id="deliveryBanner">₹99 delivery</span> · Online payment only · COD unavailable</div>
@@ -420,7 +430,7 @@ function renderProducts(){
     <div class="body"><span class="tag">${p.cat}</span>
     <h3 onclick="openProductDetail('${p.id}')" class="clickableProductName">${p.name}</h3>
     <p>${p.desc}</p><div class="price"><span class="old">${money(p.mrp)}</span><span class="new">${money(p.price)}</span></div>
-    <div style="display:flex;gap:8px"><button class="add" onclick="add('${p.id}')">Add to Cart</button><button class="iconbtn" onclick="wish('${p.id}')" aria-label="Wishlist">${wishlist.some(x=>x.key==='product:'+p.id)?'♥':'♡'}</button></div>
+    <div class="productActions"><button class="add" onclick="add('${p.id}')">Add to Cart</button><button class="buyNow" onclick="direct('${p.id}')">Buy Now</button><button class="iconbtn" onclick="wish('${p.id}')" aria-label="Wishlist">${wishlist.some(x=>x.key==='product:'+p.id)?'♥':'♡'}</button></div>
     </div></article>`).join('')||'<p style="color:var(--muted)">No matching products.</p>';
   observeReveals();
 }
@@ -438,7 +448,8 @@ function renderCombos(){
         <p>${c.items.map(id=>products.find(p=>p.id===id)?.name).filter(Boolean).join(' + ')}</p>
         <div class="price"><span class="new">${money(c.price)}</span></div>
         <div class="comboActions">
-          <button class="add" onclick="event.stopPropagation();addCombo(${i})">Add Combo to Cart</button>
+          <button class="add" onclick="event.stopPropagation();addCombo(${i})">Add to Cart</button>
+          <button class="buyNow" onclick="event.stopPropagation();directCombo(${i})">Buy Now</button>
           <button class="iconbtn comboWish" onclick="event.stopPropagation();wishCombo(${i})" aria-label="Add combo to wishlist" title="Add to Wishlist">${wishlist.some(x=>x.key==='combo:'+i)?'♥':'♡'}</button>
         </div>
       </div>
@@ -477,7 +488,7 @@ function renderWishlist(){
  el.innerHTML=wishlist.length?wishlist.map(x=>`<div class="cartrow"><img src="${x.img}" alt="${x.name}"><div><b style="font-size:13px">${x.name}</b><div style="color:var(--p);font-weight:800;margin-top:5px">${money(x.price)}</div><button class="add" style="margin-top:8px;padding:8px" onclick="${x.type==='product'?`add('${x.id}')`:`addCombo(${x.id})`};closeWishlist()">Add to Cart</button></div><button class="close" onclick="removeWishlist('${x.key}')">♡</button></div>`).join(''):'<div style="text-align:center;padding:45px 10px;color:var(--muted)"><div style="font-size:46px">♡</div><b>No wishlist items yet</b><p style="font-size:12px">Tap the ♡ on any product or combo.</p></div>';
 }
 
-function direct(id){cart=[];add(id);openCart()}
+function direct(id){cart=[];const p=products.find(x=>x.id===id);if(!p)return;cart.push({key:id,name:p.name,price:p.price,img:p.img,qty:1});sync();openCart()}function directCombo(i){cart=[];const c=combos[i];if(!c)return;const first=products.find(p=>p.id===c.items[0]);cart.push({key:"combo"+i,name:c.name,price:c.price,img:first?.img||"",qty:1});sync();openCart()}
 function openCart(){document.getElementById('drawer').classList.add('open');document.body.style.overflow='hidden'}function closeCart(){document.getElementById('drawer').classList.remove('open');document.body.style.overflow=''}
 function payWithUPI(){toast('UPI is not configured yet. Please wait for the store owner to add a safe merchant payment address.');}
 function updatePaymentHelp(){const m=document.getElementById('paymentMethod')?.value,help=document.getElementById('paymentHelp');if(!help)return;const notes={upi:'UPI checkout is not connected yet. No payment will be collected; the order will remain payment-pending.',credit:'Credit card checkout requires a payment gateway. It is not connected yet.',debit:'Debit card checkout requires a payment gateway. It is not connected yet.',netbanking:'Net Banking requires a payment gateway. It is not connected yet.',wallet:'Wallet payments require a payment gateway. It is not connected yet.'};help.textContent=notes[m]||notes.upi;}
