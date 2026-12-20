@@ -306,6 +306,47 @@ body{background:#faf9fb;color:var(--ink)}
  .nav .actions{gap:6px!important}
 }
 </style>
+
+<style id="nexvess-animated-purple-background">
+/* NEXVESS - slow moving purple ambient background; keep brand artwork stable. */
+.shopHero{
+  background:linear-gradient(125deg,#19002e 0%,#381052 32%,#5b159b 66%,#2a0342 100%)!important;
+  background-size:260% 260%!important;
+  animation:nexvessPurpleFlow 18s ease-in-out infinite alternate!important;
+}
+.shopHero::before{
+  content:"";position:absolute;width:min(76vw,760px);aspect-ratio:1;height:auto;
+  left:-24%;top:-32%;border:0!important;border-radius:50%;
+  background:radial-gradient(circle,rgba(190,117,255,.28) 0%,rgba(109,39,170,.14) 43%,transparent 72%);
+  filter:blur(12px);opacity:.9;animation:nexvessGlowLeft 15s ease-in-out infinite alternate;
+  pointer-events:none;z-index:0;
+}
+.shopHero::after{
+  content:"";position:absolute;width:min(72vw,700px);aspect-ratio:1;height:auto;
+  right:-22%;bottom:-42%;
+  background:radial-gradient(circle,rgba(206,161,255,.21) 0%,rgba(91,21,155,.12) 44%,transparent 72%);
+  filter:blur(18px);animation:nexvessGlowRight 19s ease-in-out infinite alternate;
+  pointer-events:none;z-index:0;
+}
+.shopHeroIn{position:relative;z-index:1}
+@keyframes nexvessPurpleFlow{
+  0%{background-position:0% 45%}
+  100%{background-position:100% 55%}
+}
+@keyframes nexvessGlowLeft{
+  0%{transform:translate3d(0,0,0) scale(.92)}
+  100%{transform:translate3d(16vw,10vh,0) scale(1.12)}
+}
+@keyframes nexvessGlowRight{
+  0%{transform:translate3d(0,0,0) scale(1.04)}
+  100%{transform:translate3d(-14vw,-8vh,0) scale(.9)}
+}
+@media(prefers-reduced-motion:reduce){
+  .shopHero{animation:none!important;background-position:50% 50%!important}
+  .shopHero::before,.shopHero::after{animation:none!important}
+}
+</style>
+
 </head>
 <body>
 <div class="top"><span id="storeTagline">Kitchen Essentials, Made Better</span> · <span id="deliveryBanner">₹99 delivery</span> · Online payment only · COD unavailable</div>
