@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1500">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#100019"/><stop offset=".55" stop-color="#2b0645"/><stop offset="1" stop-color="#170024"/></linearGradient>
+ <linearGradient id="cab" x2="0" y2="1"><stop stop-color="#431067"/><stop offset="1" stop-color="#180026"/></linearGradient>
+ <linearGradient id="board" x2="1" y2="1"><stop stop-color="#9b5a57"/><stop offset="1" stop-color="#4a233d"/></linearGradient>
+ <linearGradient id="counter" x2="0" y2="1"><stop stop-color="#271033"/><stop offset="1" stop-color="#09000f"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+ <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="900" height="1500" fill="url(#bg)"/>
+<rect x="520" y="0" width="380" height="780" fill="url(#cab)" opacity=".55"/>
+<path d="M520 0V770M780 0V770" stroke="#100018" stroke-width="10" opacity=".55"/>
+<path d="M520 510L900 390" stroke="#0c0014" stroke-width="24" opacity=".8"/>
+<path d="M650 585H900" stroke="#d35cff" stroke-width="13" opacity=".8" filter="url(#glow)"/>
+<path d="M650 585H900" stroke="#b83cff" stroke-width="5" opacity=".65"/>
+<g opacity=".8" filter="url(#soft)">
+ <path d="M635 840Q650 800 690 800H770Q800 810 800 845V1190H635Z" fill="url(#board)"/>
+ <circle cx="715" cy="828" r="11" fill="#18001f"/>
+ <rect x="770" y="930" width="112" height="280" rx="12" fill="#34203e"/>
+ <path d="M792 955L804 855Q807 835 820 855L835 955Z" fill="#b3a7c7"/>
+ <path d="M824 955L837 840Q840 820 853 840L866 955Z" fill="#c7bfd8"/>
+ <rect x="525" y="1080" width="180" height="115" rx="18" fill="#7d3e88" opacity=".7"/>
+ <rect x="550" y="1005" width="145" height="90" rx="16" fill="#a35b9c" opacity=".7"/>
+</g>
+<rect x="0" y="1180" width="900" height="320" fill="url(#counter)"/>
+<path d="M0 1190H900" stroke="#7e3c9d" stroke-width="5" opacity=".55" filter="url(#glow)"/>
+<path d="M0 1190H900" stroke="#8e48a8" stroke-width="2" opacity=".35"/>
+<g opacity=".7" filter="url(#soft)">
+ <path d="M-40 1245Q80 1190 200 1250L285 1350Q180 1405 40 1370Z" fill="#4a1d66"/>
+ <path d="M-15 1260L220 1360M-5 1290L240 1380M20 1235L260 1335" stroke="#a56cc1" stroke-width="7" opacity=".5"/>
+</g>
+<rect width="900" height="1500" fill="#1a0028" opacity=".13"/>
+</svg>
