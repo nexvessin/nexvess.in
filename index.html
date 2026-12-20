@@ -323,27 +323,42 @@ function productSVG(kind,variant=0){
    Example: img:'images/product-1.jpg',images:['images/product-1.jpg','images/product-2.jpg']
    Keep images:[] for now. The gallery, thumbnails and swipe are already ready.
 */
-const products=[
-{id:'trash',name:'Hanging Trash Bin',mrp:999,price:599,cat:'storage',img:'',images:[],rating:4.7,reviews:128,desc:'Space-saving hanging bin for everyday kitchen waste.',details:'A practical hanging bin designed to keep daily kitchen waste organised while saving counter and floor space.',features:['Hanging design saves space','Easy to clean','Suitable for everyday kitchen use'],specs:{Material:'Durable plastic',Use:'Kitchen waste storage',Colour:'As shown in product image'}},
-{id:'spice6',name:'6 Pcs Spice Container Set',mrp:699,price:449,cat:'spice',img:'',images:[],rating:4.6,reviews:94,desc:'Compact spice containers for neat and easy kitchen organisation.',details:'Keep frequently used spices together in a compact set that makes cooking and storage more convenient.',features:['Compact storage','Easy access while cooking','Neat kitchen organisation'],specs:{Pieces:'6 containers',Use:'Spices and dry ingredients',Colour:'As shown in product image'}},
-{id:'spice12',name:'12 Pcs Spice Container Set',mrp:999,price:699,cat:'spice',img:'',images:[],rating:4.7,reviews:156,desc:'A larger spice storage set for organised everyday cooking.',details:'A practical 12-piece set for keeping more spices and dry ingredients arranged in one place.',features:['12-piece storage solution','Helps reduce clutter','Convenient for daily cooking'],specs:{Pieces:'12 containers',Use:'Spices and dry ingredients',Colour:'As shown in product image'}},
-{id:'spice24',name:'24 Pcs Spice Container Set',mrp:1499,price:999,cat:'spice',img:'',images:[],rating:4.8,reviews:211,desc:'Complete spice organisation for a well-arranged kitchen.',details:'A larger collection for homes that use a wide variety of spices and dry ingredients.',features:['24-piece storage solution','Keeps spices organised','Useful for regular home cooking'],specs:{Pieces:'24 containers',Use:'Spices and dry ingredients',Colour:'As shown in product image'}},
-{id:'knife',name:'Kitchen Knife Set',mrp:699,price:429,cat:'tools',img:'',images:[],rating:4.5,reviews:87,desc:'Useful kitchen knives for everyday preparation tasks.',details:'A handy knife set for common kitchen preparation and cutting tasks.',features:['Everyday kitchen utility','Easy to store','Suitable for routine food preparation'],specs:{Use:'Kitchen preparation',Care:'Wash and dry after use',Colour:'As shown in product image'}},
-{id:'wipe',name:'Cleaning Wipe',mrp:399,price:229,cat:'cleaning',img:'',images:[],rating:4.6,reviews:73,desc:'Reusable cleaning wipe for quick kitchen surface cleaning.',details:'A convenient cleaning accessory for wiping everyday spills and maintaining kitchen surfaces.',features:['Useful for daily cleaning','Reusable with proper care','Helps keep surfaces tidy'],specs:{Use:'Kitchen surface cleaning',Care:'Wash according to care instructions',Colour:'As shown in product image'}}
-];
-const combos=[
-{name:'Kitchen Starter Combo',price:1999,items:['trash','spice12','wipe','knife'],tag:'COMBO 01',desc:'A practical starter bundle with everyday kitchen storage, spice organisation, cleaning and cutting essentials.',features:['4 useful kitchen products','Better-value bundle for everyday use','Suitable for a new or upgraded kitchen'],rating:0,reviews:0},
-{name:'Kitchen Pro Combo',price:2399,items:['trash','spice24','wipe','knife'],tag:'COMBO 02',desc:'A larger all-round kitchen bundle with extra spice storage and everyday essentials.',features:['4-piece kitchen bundle','24-piece spice storage included','Useful for regular home cooking'],rating:0,reviews:0},
-{name:'Spice Lover Combo',price:1899,items:['spice6','spice12','spice24'],tag:'COMBO 03',desc:'A dedicated spice-storage bundle for keeping different spices and dry ingredients organised.',features:['3 spice container sets','Multiple storage sizes','Designed for organised spice storage'],rating:0,reviews:0},
-{name:'Clean & Store Combo',price:1499,items:['trash','spice12','wipe'],tag:'COMBO 04',desc:'A practical combination for everyday waste management, spice storage and kitchen cleaning.',features:['Storage + cleaning essentials','Helps reduce kitchen clutter','Useful for everyday maintenance'],rating:0,reviews:0},
-{name:'Kitchen Essentials Combo',price:1799,items:['trash','spice6','knife','wipe'],tag:'COMBO 05',desc:'A compact bundle covering key kitchen storage, spice, cutting and cleaning needs.',features:['4 everyday kitchen essentials','Compact combination','Good for routine kitchen tasks'],rating:0,reviews:0},
-{name:'Spice & Knife Combo',price:1899,items:['spice12','spice24','knife'],tag:'COMBO 06',desc:'A cooking-focused bundle combining spice organisation with a kitchen knife set.',features:['2 spice storage sets','Kitchen knife set included','Convenient cooking setup'],rating:0,reviews:0},
-{name:'Complete Kitchen Combo',price:2099,items:['trash','spice6','spice12','knife'],tag:'COMBO 07',desc:'A broader everyday bundle for storage, spice organisation and food preparation.',features:['4 kitchen products','Two spice-storage sets','Useful everyday preparation tools'],rating:0,reviews:0},
-{name:'Smart Storage Combo',price:2199,items:['trash','spice12','spice24'],tag:'COMBO 08',desc:'A storage-focused bundle built around hanging waste storage and multiple spice sizes.',features:['3 storage products','Multiple spice capacities','Helps keep the kitchen organised'],rating:0,reviews:0},
-{name:'Kitchen Care Combo',price:1199,items:['trash','wipe','knife'],tag:'COMBO 09',desc:'A simple everyday-care bundle for waste storage, cleaning and kitchen preparation.',features:['3 practical essentials','Cleaning + storage + cutting','Compact everyday bundle'],rating:0,reviews:0},
-{name:'NEXVESS Ultimate Combo',price:2999,items:['trash','spice6','spice12','spice24','knife','wipe'],tag:'COMBO 10',desc:'The complete NEXVESS collection bundle with storage, spice, cleaning and kitchen preparation essentials.',features:['6 kitchen products','All three spice-set sizes','Complete kitchen essentials bundle'],rating:0,reviews:0}
-];
-let cat='all',cart=[];
+const productDefaults={
+ trash:{rating:4.7,reviews:128,details:'A practical hanging bin designed to keep daily kitchen waste organised while saving counter and floor space.',features:['Hanging design saves space','Easy to clean','Suitable for everyday kitchen use'],specs:{Material:'Durable plastic',Use:'Kitchen waste storage'}},
+ spice6:{rating:4.6,reviews:94,details:'Keep frequently used spices together in a compact set that makes cooking and storage more convenient.',features:['Compact storage','Easy access while cooking','Neat kitchen organisation'],specs:{Pieces:'6 containers',Use:'Spices and dry ingredients'}},
+ spice12:{rating:4.7,reviews:156,details:'A practical 12-piece set for keeping more spices and dry ingredients arranged in one place.',features:['12-piece storage solution','Helps reduce clutter','Convenient for daily cooking'],specs:{Pieces:'12 containers',Use:'Spices and dry ingredients'}},
+ spice24:{rating:4.8,reviews:211,details:'A larger collection for homes that use a wide variety of spices and dry ingredients.',features:['24-piece storage solution','Keeps spices organised','Useful for regular home cooking'],specs:{Pieces:'24 containers',Use:'Spices and dry ingredients'}},
+ wipe:{rating:4.6,reviews:73,details:'A convenient cleaning accessory for wiping everyday spills and maintaining kitchen surfaces.',features:['Useful for daily cleaning','Reusable with proper care','Helps keep surfaces tidy'],specs:{Use:'Kitchen surface cleaning',Care:'Wash according to care instructions'}}
+};
+const comboDefaults={
+ 'Spice Lover Combo':{features:['3 spice container sets','Multiple storage sizes','Designed for organised spice storage']},
+ 'Clean & Store Combo':{features:['Storage + cleaning essentials','Helps reduce kitchen clutter','Useful for everyday maintenance']},
+ 'Smart Storage Combo':{features:['3 storage products','Multiple spice capacities','Helps keep the kitchen organised']}
+};
+let products=[],combos=[],cat='all',cart=[],storeDeliveryFee=99;
+async function loadStorefront(){
+ const [{data:rows,error:productError},{data:comboRows,error:comboError},{data:links,error:linkError},{data:settings,error:settingsError}]=await Promise.all([
+  orderDb.from('products').select('*').eq('is_active',true).order('created_at',{ascending:false}),
+  orderDb.from('combos').select('*').eq('is_active',true).order('created_at',{ascending:false}),
+  orderDb.from('combo_items').select('combo_id,quantity,products(sku)').limit(500),
+  orderDb.from('site_settings').select('*').in('key',['homepage','delivery'])
+ ]);
+ if(productError||comboError||linkError){console.error(productError||comboError||linkError);toast('Store catalogue could not be refreshed.');return}
+ products=(rows||[]).map(p=>{const d=productDefaults[p.sku]||{};return {...d,id:p.sku||p.id,dbId:p.id,name:p.name,mrp:Number(p.compare_at_price??p.price),price:Number(p.price),cat:p.category||'standard',img:p.image_url||'',images:p.image_url?[p.image_url]:[],desc:p.description||'',details:d.details||p.description||'',features:d.features||[],specs:d.specs||{Category:p.category||'Standard'}}});
+ combos=(comboRows||[]).map((c,i)=>{const d=comboDefaults[c.name]||{};return {...d,id:c.id,name:c.name,price:Number(c.price),desc:c.description||'',tag:'COMBO '+String(i+1).padStart(2,'0'),items:(links||[]).filter(x=>x.combo_id===c.id).map(x=>x.products?.sku).filter(Boolean),rating:0,reviews:0,image_url:c.image_url||''}});
+ if(!settingsError&&settings){const h=settings.find(x=>x.key==='homepage'),del=settings.find(x=>x.key==='delivery');storeDeliveryFee=Number(del?.value?.fee??99);const tagline=document.getElementById('storeTagline');if(tagline&&h?.value?.tagline)tagline.textContent=h.value.tagline;}
+ renderProducts();renderCombos();sync();renderWishlist();observeReveals();
+}
+let storefrontChannel=null;
+function startStorefrontRealtime(){
+ if(storefrontChannel)orderDb.removeChannel(storefrontChannel);
+ storefrontChannel=orderDb.channel('public-storefront-sync')
+ .on('postgres_changes',{event:'*',schema:'public',table:'products'},()=>loadStorefront())
+ .on('postgres_changes',{event:'*',schema:'public',table:'combos'},()=>loadStorefront())
+ .on('postgres_changes',{event:'*',schema:'public',table:'combo_items'},()=>loadStorefront())
+ .on('postgres_changes',{event:'*',schema:'public',table:'site_settings'},()=>loadStorefront())
+ .subscribe();
+}
 function money(n){return '₹'+n.toLocaleString('en-IN')}
 function productImage(src,name){
   return src ? '<img src=\"'+src+'\" alt=\"'+name+'\" onclick=\"openProductDetail(\''+name+'\')\" class=\"clickableProductImage\">' : '<div class=\"imagePlaceholder\"><span>📷</span><small>Product photo<br>coming soon</small></div>';
@@ -397,7 +412,7 @@ function renderCombos(){
 function setCat(v,el){cat=v;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderProducts()}
 function add(id){let p=products.find(x=>x.id===id);let x=cart.find(x=>x.key===id);x?x.qty++:cart.push({key:id,name:p.name,price:p.price,img:p.img,qty:1});sync();toast('Added to cart')}
 function addCombo(i){const c=combos[i];if(!c)return;const key='combo'+i;const x=cart.find(x=>x.key===key);const first=products.find(p=>p.id===c.items[0]);x?x.qty++:cart.push({key,name:c.name,price:c.price,img:first?.img||'',qty:1});sync();toast('Combo added to cart')}
-function sync(){document.getElementById('cartCount').textContent=cart.reduce((a,x)=>a+x.qty,0);let el=document.getElementById('cartItems');el.innerHTML=cart.length?cart.map((x,i)=>`<div class="cartrow"><img src="${x.img}"><div><b style="font-size:13px">${x.name}</b><div class="qty"><button onclick="change(${i},-1)">−</button><span>${x.qty}</span><button onclick="change(${i},1)">+</button></div></div><b>${money(x.price*x.qty)}</b></div>`).join(''):'<p style="color:var(--muted);font-size:13px;padding:30px 0">Your cart is empty.</p>';let sub=cart.reduce((a,x)=>a+x.price*x.qty,0),del=sub?99:0;document.getElementById('subtotal').textContent=money(sub);document.getElementById('delivery').textContent=money(del);document.getElementById('total').textContent=money(sub+del)}
+function sync(){document.getElementById('cartCount').textContent=cart.reduce((a,x)=>a+x.qty,0);let el=document.getElementById('cartItems');el.innerHTML=cart.length?cart.map((x,i)=>`<div class="cartrow"><img src="${x.img}"><div><b style="font-size:13px">${x.name}</b><div class="qty"><button onclick="change(${i},-1)">−</button><span>${x.qty}</span><button onclick="change(${i},1)">+</button></div></div><b>${money(x.price*x.qty)}</b></div>`).join(''):'<p style="color:var(--muted);font-size:13px;padding:30px 0">Your cart is empty.</p>';let sub=cart.reduce((a,x)=>a+x.price*x.qty,0),del=sub?storeDeliveryFee:0;document.getElementById('subtotal').textContent=money(sub);document.getElementById('delivery').textContent=money(del);document.getElementById('total').textContent=money(sub+del)}
 function change(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);sync()}
 let wishlist=JSON.parse(localStorage.getItem('nexvessWishlist')||'[]');
 function saveWishlist(){localStorage.setItem('nexvessWishlist',JSON.stringify(wishlist));renderWishlist();document.getElementById('wishCount').textContent=wishlist.length}
@@ -428,7 +443,7 @@ function direct(id){cart=[];add(id);openCart()}
 function openCart(){document.getElementById('drawer').classList.add('open');document.body.style.overflow='hidden'}function closeCart(){document.getElementById('drawer').classList.remove('open');document.body.style.overflow=''}
 function payWithUPI(){
   if(!cart.length)return toast('Cart is empty');
-  const total=cart.reduce((a,x)=>a+x.price*x.qty,0)+99;
+  const total=cart.reduce((a,x)=>a+x.price*x.qty,0)+storeDeliveryFee;
   const params='pa=9946794581%40axl&pn=NEXVESS&am='+encodeURIComponent(total.toFixed(2))+'&cu=INR&tn='+encodeURIComponent('NEXVESS Order Payment');
   window.location.href='intent://pay?'+params+'#Intent;scheme=upi;end';
 }
@@ -441,7 +456,7 @@ async function sendOrder(){
   if(!$('paidConfirm').checked)return toast('Submit UPI payment before placing the order');
   const subtotal=cart.reduce((a,x)=>a+x.price*x.qty,0);
   const items=cart.map(x=>({name:x.name,quantity:x.qty,unit_price:x.price}));
-  const {data,error}=await orderDb.rpc('place_order',{p_customer_name:n,p_phone:ph,p_house:house,p_street:street,p_locality:area,p_landmark:landmark||null,p_city_district:city,p_state:state,p_pin_code:pin,p_subtotal:subtotal,p_items:items});
+  const {data,error}=await orderDb.rpc('place_order',{p_customer_name:n,p_phone:ph,p_house:house,p_street:street,p_locality:area,p_landmark:landmark||null,p_city_district:city,p_state:state,p_pin_code:pin,p_subtotal:subtotal,p_items:items,p_delivery_fee:storeDeliveryFee});
   if(error){console.error(error);return toast('Could not save order. Please try again.');}
   $('successOrderNumber').textContent=String(data.order_number);$('successTrackingCode').textContent=data.tracking_code;
   $('orderSuccessModal').classList.add('open');cart=[];sync();closeCart();$('paidConfirm').checked=false;
@@ -460,7 +475,7 @@ async function trackOrder(){
  out.innerHTML='<div class="trackResult"><b>Order #'+data.order_number+'</b><br>Order status: <b>'+data.status+'</b><br>Payment status: <b>'+data.payment_status+'</b><br>Placed: '+new Date(data.created_at).toLocaleString()+'<hr>'+items+'</div>'
 }
 function toast(t){let x=document.getElementById('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2200)}
-const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}}),{threshold:.12});function observeReveals(){document.querySelectorAll('.reveal:not([data-observed])').forEach(x=>{x.dataset.observed='1';obs.observe(x)})}renderProducts();renderCombos();observeReveals();sync();renderWishlist();
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}}),{threshold:.12});function observeReveals(){document.querySelectorAll('.reveal:not([data-observed])').forEach(x=>{x.dataset.observed='1';obs.observe(x)})}renderProducts();renderCombos();observeReveals();sync();renderWishlist();loadStorefront();startStorefrontRealtime();
 
 let detailProduct=null,detailIndex=0,detailQuantity=1;
 
@@ -491,8 +506,8 @@ function renderProductDetail(){
   document.getElementById('detailQty').textContent=detailQuantity;
   document.getElementById('reviewSummary').textContent=p.rating+' average rating from '+p.reviews+' reviews';
   renderDetailGallery();
-  document.getElementById('detailFeatures').innerHTML=p.features.map(x=>'<li>✓ '+x+'</li>').join('');
-  document.getElementById('detailSpecs').innerHTML=Object.entries(p.specs).map(([k,v])=>'<tr><td>'+k+'</td><td>'+v+'</td></tr>').join('');
+  document.getElementById('detailFeatures').innerHTML=(p.features||[]).map(x=>'<li>✓ '+x+'</li>').join('');
+  document.getElementById('detailSpecs').innerHTML=Object.entries(p.specs||{}).map(([k,v])=>'<tr><td>'+k+'</td><td>'+v+'</td></tr>').join('');
   document.getElementById('relatedProducts').innerHTML=products.filter(x=>x.id!==p.id).slice(0,4).map(x=>'<div class="relatedCard" onclick="openProductDetail(\''+x.id+'\')"><img src="'+x.img+'" alt="'+x.name+'"><strong>'+x.name+'</strong><small>₹'+x.price+'</small></div>').join('');
 }
 function renderDetailGallery(){
@@ -558,14 +573,14 @@ function openComboDetail(i){
   document.body.style.overflow='hidden';
   const imageBox=document.getElementById('comboDetailImage');
   const first=detailCombo.items.map(id=>products.find(p=>p.id===id)).find(p=>p&&p.img);
-  imageBox.innerHTML=first?.img ? `<img src="${first.img}" alt="${detailCombo.name}" style="width:100%;height:100%;object-fit:contain">` : '<span>COMBO<br><small>Add photos later</small></span>';
+  imageBox.innerHTML=detailCombo.image_url ? `<img src="${detailCombo.image_url}" alt="${detailCombo.name}" style="width:100%;height:100%;object-fit:contain">` : first?.img ? `<img src="${first.img}" alt="${detailCombo.name}" style="width:100%;height:100%;object-fit:contain">` : '<span>COMBO<br><small>Add photos later</small></span>';
   document.getElementById('comboDetailTag').textContent=detailCombo.tag;
   document.getElementById('comboDetailName').textContent=detailCombo.name;
   document.getElementById('comboDetailRating').innerHTML=detailCombo.reviews ? '★★★★★ <span>'+detailCombo.rating+' · '+detailCombo.reviews+' reviews</span>' : '★★★★★ <span>New combo · No reviews yet</span>';
   document.getElementById('comboDetailDescription').textContent=detailCombo.desc;
   document.getElementById('comboDetailPrice').textContent=money(detailCombo.price);
   document.getElementById('comboDetailItems').innerHTML=detailCombo.items.map(id=>{const p=products.find(x=>x.id===id);return p?'<li>'+p.name+' — '+money(p.price)+'</li>':''}).join('');
-  document.getElementById('comboDetailFeatures').innerHTML=detailCombo.features.map(x=>'<li>✓ '+x+'</li>').join('');
+  document.getElementById('comboDetailFeatures').innerHTML=(detailCombo.features||[]).map(x=>'<li>✓ '+x+'</li>').join('');
 }
 function closeComboDetail(){
   document.getElementById('comboModal').classList.remove('open');
