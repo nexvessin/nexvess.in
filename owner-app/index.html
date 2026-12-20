@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#241044">
+<title>NEXVESS Owner Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#241044;--royal:#43206B;--accent:#6B42A0;--lilac:#B9A2D6;--silver:#C7C9D1;--white:#fff;--ink:#21172d;--muted:#81778e;--line:#e9e3ef;--bg:#f7f5fa;--green:#247b55;--amber:#98651b;--shadow:0 12px 34px rgba(36,16,68,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,system-ui,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.shell{min-height:100vh;display:grid;grid-template-columns:252px 1fr}.side{background:var(--deep);color:#fff;padding:25px 17px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;align-items:center;gap:12px;padding:2px 8px}.mark{width:42px;height:42px;border:1px solid #8065a3;border-radius:13px;display:grid;place-items:center;font:800 20px Montserrat;color:#e8dafa}.brand b{font:800 16px Montserrat;letter-spacing:1.5px}.brand small{display:block;color:#c9b7dc;font-size:10px;letter-spacing:1.2px;margin-top:3px}.navlabel{font-size:10px;color:#a995bf;letter-spacing:1.5px;font-weight:800;padding:0 12px;margin:5px 0}.nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;color:#d8cce5;padding:12px;border-radius:12px;font-weight:600}.nav button:hover,.nav button.active{background:#43206B;color:#fff}.nav .ico{width:20px;text-align:center;font-size:16px}.sidefoot{margin-top:auto;border-top:1px solid #51396d;padding:17px 8px 0;color:#c8b8d8;font-size:11px;line-height:1.6}.main{min-width:0}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:5}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--deep)}.topright{display:flex;align-items:center;gap:13px}.sitepill{font-size:11px;color:var(--green);background:#eaf5ef;border:1px solid #d5eadf;padding:7px 10px;border-radius:30px;font-weight:700}.avatar{width:36px;height:36px;border-radius:50%;background:#eee5f8;color:var(--deep);display:grid;place-items:center;font-weight:800}.content{padding:30px 34px 55px;max-width:1440px;margin:auto}.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:24px}.eyebrow{color:var(--accent);font-size:10px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.heading h1{font:800 clamp(23px,3vw,30px) Montserrat;margin:7px 0}.heading p{color:var(--muted);margin:0;line-height:1.6}.btn{padding:11px 15px;border-radius:11px;font-weight:700;font-size:12px;display:inline-flex;align-items:center;gap:8px}.primary{background:var(--accent);color:#fff}.primary:hover{background:var(--deep)}.light{background:#f0eaf7;color:var(--deep)}.outline{background:#fff;border:1px solid var(--line);color:var(--deep)}.danger{background:#fff0f0;color:#a43e3e}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 3px 14px rgba(36,16,68,.025)}.stat{padding:19px}.stathead{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;font-weight:600}.staticon{width:32px;height:32px;background:#f0eaf7;color:var(--accent);display:grid;place-items:center;border-radius:10px}.stat strong{display:block;font:800 25px Montserrat;color:var(--deep);margin:16px 0 5px}.stat small{color:var(--muted);font-size:10px}.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.panel{padding:21px;margin-bottom:16px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.panel h3{font:700 14px Montserrat;margin:0}.muted{color:var(--muted)}.notice{background:#f7f1ff;border:1px solid #e7d9f5;border-radius:14px;padding:14px 16px;color:#53377b;font-size:12px;line-height:1.6;margin-bottom:18px}.notice strong{color:var(--deep)}.notice.warn{background:#fff8e9;border-color:#f1e1bd;color:#765319}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick button{background:#faf8fc;border:1px solid var(--line);padding:15px;border-radius:13px;text-align:left;color:var(--deep);font-weight:700}.quick button span{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:5px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.8px;padding:11px;border-bottom:1px solid var(--line)}td{padding:13px 11px;border-bottom:1px solid #f0edf3;font-size:12px}tr:last-child td{border-bottom:0}.empty{text-align:center;padding:35px 15px;color:var(--muted);font-size:12px}.empty b{display:block;color:var(--deep);font-size:13px;margin-bottom:6px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:15px}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:11px;font-weight:700;color:#51465e}.field input,.field textarea,.field select,.toolbar input,.toolbar select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;outline:none;color:var(--ink)}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #f1eafa}.field textarea{min-height:85px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.tag{font-size:10px;font-weight:700;padding:5px 8px;border-radius:20px;background:#f1eafa;color:var(--accent)}.hidden{display:none!important}.draftbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);padding:12px 15px;border-radius:13px;margin-bottom:16px}.draftbar small{color:var(--muted)}.modalback{position:fixed;inset:0;background:#180b29a8;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.modalback.open{display:flex}.modal{background:#fff;border-radius:18px;padding:23px;width:min(620px,100%);max-height:90vh;overflow:auto;box-shadow:0 25px 80px #10051e55}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h2{font:800 18px Montserrat;margin:0}.x{width:32px;height:32px;border-radius:9px;background:#f2edf6;color:var(--deep)}.preview{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fbf9fd}.previewhero{background:linear-gradient(135deg,#241044,#6B42A0);color:#fff;padding:25px;border-radius:12px;margin-bottom:14px}.previewhero h2{font:800 23px Montserrat;margin:7px 0}.previewhero p{color:#eadff4;font-size:12px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--deep);color:#fff;padding:12px 16px;border-radius:11px;z-index:30;font-size:12px;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}.mobilemenu{display:none}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}}
+@media(max-width:720px){.shell{grid-template-columns:1fr}.side{position:fixed;z-index:10;left:-270px;top:0;bottom:0;width:252px;transition:.2s}.side.open{left:0}.mobilemenu{display:inline-flex}.topbar{height:64px;padding:0 16px}.content{padding:22px 15px 40px}.heading{display:block}.heading .btn{margin-top:14px}.cards{gap:9px}.stat{padding:14px}.stat strong{font-size:21px}.formgrid{grid-template-columns:1fr}.draftbar{align-items:flex-start;flex-direction:column}.quick{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side" id="side">
+ <div class="brand"><div class="mark">N</div><div><b>NEXVESS</b><small>OWNER STUDIO</small></div></div>
+ <div><div class="navlabel">WORKSPACE</div><nav class="nav">
+ <button class="active" data-page="overview"><span class="ico">▦</span>Overview</button>
+ <button data-page="products"><span class="ico">▧</span>Products</button>
+ <button data-page="combos"><span class="ico">◇</span>Combo Sets</button>
+ <button data-page="orders"><span class="ico">▤</span>Orders</button>
+ <button data-page="inventory"><span class="ico">▥</span>Inventory</button>
+ </nav></div>
+ <div><div class="navlabel">STORE CONTROL</div><nav class="nav">
+ <button data-page="website"><span class="ico">▣</span>Website Editor</button>
+ <button data-page="customer"><span class="ico">◫</span>Customer App</button>
+ <button data-page="settings"><span class="ico">⚙</span>Settings</button>
+ </nav></div>
+ <div class="sidefoot">Kitchen Essentials, Made Better<br>Prototype build · Private owner workspace</div>
+</aside>
+<main class="main">
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn light mobilemenu" id="menuBtn">☰</button><div class="crumb">NEXVESS / <b id="crumb">Overview</b></div></div><div class="topright"><span class="sitepill">● Website connected · read-only</span><div class="avatar">N</div></div></header>
+<div class="content">
+<section id="page-overview">
+ <div class="heading"><div><div class="eyebrow">CONTROL CENTRE</div><h1>Good day, Owner.</h1><p>Your NEXVESS store at a glance. Add your real catalogue when you're ready.</p></div><button class="btn primary" onclick="go('products');openProduct()">＋ Add Product</button></div>
+ <div class="notice warn"><strong>Prototype mode:</strong> this first build saves draft data only in this browser. Secure owner login, cloud database, live website publishing, customer orders and payment verification are not connected yet. No changes have been made to your live website.</div>
+ <div class="cards">
+  <div class="stat"><div class="stathead">Total Products <span class="staticon">▧</span></div><strong id="statProducts">0</strong><small>Products saved in this browser</small></div>
+  <div class="stat"><div class="stathead">Combo Sets <span class="staticon">◇</span></div><strong id="statCombos">0</strong><small>Combo drafts saved here</small></div>
+  <div class="stat"><div class="stathead">Orders <span class="staticon">▤</span></div><strong>—</strong><small>Connect secure order database</small></div>
+  <div class="stat"><div class="stathead">Net Profit <span class="staticon">₹</span></div><strong>—</strong><small>Available after cost & sales setup</small></div>
+ </div>
+ <div class="cols">
+  <div class="panel"><div class="panelhead"><h3>Quick actions</h3><span class="tag">STORE</span></div><div class="quick">
+   <button onclick="go('products');openProduct()">＋ Add a product<span>Create a product draft</span></button>
+   <button onclick="go('combos');openCombo()">◇ Create a combo<span>Build a bundle draft</span></button>
+   <button onclick="go('website')">▣ Edit website<span>Manage homepage content</span></button>
+   <button onclick="go('orders')">▤ View orders<span>Order system setup status</span></button>
+  </div></div>
+  <div class="panel"><div class="panelhead"><h3>Publishing workflow</h3><span class="tag">SAFE MODE</span></div>
+   <ol style="padding-left:19px;line-height:2.1;font-size:12px;color:#5d5368"><li>Edit store content</li><li>Save as draft</li><li>Preview changes</li><li>Approve and publish after backend setup</li></ol>
+   <p class="muted" style="font-size:11px">Publish is intentionally locked until a secure publishing connection is configured.</p>
+  </div>
+ </div>
+ <div class="panel"><div class="panelhead"><h3>Recent product drafts</h3><button class="btn light" onclick="go('products')">View all</button></div><div id="recentProducts" class="empty"><b>No product drafts yet</b>Add your first NEXVESS product to begin.</div></div>
+</section>
+<section id="page-products" class="hidden">
+ <div class="heading"><div><div class="eyebrow">CATALOGUE MANAGEMENT</div><h1>Products</h1><p>Add and manage product information. These drafts do not change the live shop.</p></div><button class="btn primary" onclick="openProduct()">＋ Add Product</button></div>
+ <div class="draftbar"><div><b>Product catalogue</b><br><small id="productCount">0 saved drafts</small></div><span class="tag">LOCAL DRAFTS</span></div>
+ <div class="panel"><div class="toolbar"><input id="productSearch" placeholder="Search product drafts…" oninput="renderProducts()" style="max-width:320px"><button class="btn outline" onclick="openProduct()">＋ New product</button></div><div class="tablewrap"><table><thead><tr><th>Product</th><th>Category</th><th>Sale price</th><th>Cost</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="productsBody"></tbody></table></div><div id="productsEmpty" class="empty"><b>No products added</b>Use “Add Product” to start building your catalogue.</div></div>
+</section>
+<section id="page-combos" class="hidden">
+ <div class="heading"><div><div class="eyebrow">BUNDLE MANAGEMENT</div><h1>Combo Sets</h1><p>Create curated bundles and record their selling price and cost.</p></div><button class="btn primary" onclick="openCombo()">＋ Create Combo</button></div>
+ <div class="panel"><div class="toolbar"><span class="muted" style="font-size:12px">Combo drafts saved in this browser</span></div><div class="tablewrap"><table><thead><tr><th>Combo</th><th>Description</th><th>Sale price</th><th>Cost</th><th>Actions</th></tr></thead><tbody id="combosBody"></tbody></table></div><div id="combosEmpty" class="empty"><b>No combo drafts yet</b>Create your first bundle draft.</div></div>
+</section>
+<section id="page-orders" class="hidden">
+ <div class="heading"><div><div class="eyebrow">CUSTOMER MANAGEMENT</div><h1>Orders</h1><p>Order records will appear here after the secure backend is connected.</p></div></div>
+ <div class="notice warn"><strong>Not connected:</strong> no customer names, phone numbers or delivery addresses are being collected or stored by this prototype.</div>
+ <div class="panel"><div class="empty"><b>Order management is awaiting backend setup</b>Planned statuses: New · Confirmed · Shipped · Delivered · Cancelled. Payment status will be updated only after verified payment confirmation.</div></div>
+</section>
+<section id="page-inventory" class="hidden">
+ <div class="heading"><div><div class="eyebrow">STOCK CONTROL</div><h1>Inventory</h1><p>Stock values are calculated from product drafts stored in this browser.</p></div></div>
+ <div class="cards"><div class="stat"><div class="stathead">Tracked SKUs</div><strong id="stockSkus">0</strong><small>Product drafts</small></div><div class="stat"><div class="stathead">Total units</div><strong id="stockUnits">0</strong><small>Entered stock quantities</small></div><div class="stat"><div class="stathead">Low stock</div><strong id="stockLow">0</strong><small>5 units or fewer</small></div><div class="stat"><div class="stathead">Out of stock</div><strong id="stockOut">0</strong><small>Zero units</small></div></div>
+ <div class="panel"><div class="tablewrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Available stock</th><th>Stock status</th></tr></thead><tbody id="stockBody"></tbody></table></div><div id="stockEmpty" class="empty"><b>No inventory yet</b>Add products with stock quantities to see inventory.</div></div>
+</section>
+<section id="page-website" class="hidden">
+ <div class="heading"><div><div class="eyebrow">WEBSITE CONTROL</div><h1>Website Editor</h1><p>Prepare homepage content for your existing NEXVESS website.</p></div></div>
+ <div class="notice warn"><strong>Connected in read-only mode.</strong> Existing website source was inspected. This editor currently stores a local draft only; it cannot publish to GitHub Pages until the secure publish workflow is built.</div>
+ <div class="draftbar"><div><b>Existing live website</b><br><small>https://nexvessin.github.io/nexvess.in/</small></div><a class="btn outline" href="https://nexvessin.github.io/nexvess.in/" target="_blank" rel="noopener">Open website ↗</a></div>
+ <div class="panel"><div class="panelhead"><h3>Homepage content draft</h3><span class="tag">DRAFT ONLY</span></div>
+ <div class="field"><label>Hero heading</label><input id="heroHeading" value="Kitchen Essentials, Made Better"></div>
+ <div class="field"><label>Hero description</label><textarea id="heroDesc">Discover practical kitchen accessories and thoughtfully curated combo sets from NEXVESS.</textarea></div>
+ <div class="formgrid"><div class="field"><label>Primary purple</label><input id="primaryColor" value="#241044"></div><div class="field"><label>Accent purple</label><input id="accentColor" value="#6B42A0"></div></div>
+ <div class="actions"><button class="btn primary" onclick="saveWebsiteDraft()">Save Draft</button><button class="btn outline" onclick="previewWebsite()">Preview</button><button class="btn outline" disabled title="Secure GitHub publishing is not connected">Publish · Setup required</button></div>
+ </div>
+</section>
+<section id="page-customer" class="hidden">
+ <div class="heading"><div><div class="eyebrow">CUSTOMER EXPERIENCE</div><h1>Customer App</h1><p>Prepare the future shopping app from the same NEXVESS catalogue.</p></div></div>
+ <div class="notice"><strong>Phase 2:</strong> Customer App will use the same secure product, combo, stock, delivery and order database as the website and Owner App. It is not deployed yet.</div>
+ <div class="panel"><h3>Planned customer features</h3><div class="quick" style="margin-top:16px"><button>Shop products<span>Search, categories and filters</span></button><button>Combo offers<span>Bundles and featured offers</span></button><button>Cart & checkout<span>Quantity, delivery and address</span></button><button>Order tracking<span>Order ID and verified status</span></button></div></div>
+</section>
+<section id="page-settings" class="hidden">
+ <div class="heading"><div><div class="eyebrow">CONFIGURATION</div><h1>Settings</h1><p>Store identity and integration setup.</p></div></div>
+ <div class="panel"><h3>Brand identity</h3><div class="formgrid" style="margin-top:16px"><div class="field"><label>Store name</label><input value="NEXVESS.IN" readonly></div><div class="field"><label>Tagline</label><input value="Kitchen Essentials, Made Better" readonly></div><div class="field"><label>Instagram</label><input value="@nexvess.in" readonly></div><div class="field"><label>Delivery fee (₹)</label><input value="99" id="deliveryFee" type="number"></div></div><button class="btn primary" onclick="toast('Settings saved in this browser only')">Save local settings</button></div>
+ <div class="panel"><h3>Required before live operation</h3><ul style="line-height:2;color:#5d5368;font-size:12px"><li>Private owner authentication and role permissions</li><li>Secure cloud database and image storage</li><li>GitHub draft branch + preview + approval + publish pipeline</li><li>Payment provider verification (QR screenshot is not proof of payment)</li><li>Private order data and customer notification integration</li></ul></div>
+</section>
+</div></main></div>
+<div class="modalback" id="productModal"><div class="modal"><div class="modalhead"><h2 id="productModalTitle">Add Product Draft</h2><button class="x" onclick="closeModal('productModal')">✕</button></div><form id="productForm">
+<input type="hidden" id="editProductId">
+<div class="field"><label>Product name *</label><input id="pName" required placeholder="Enter product name"></div>
+<div class="formgrid"><div class="field"><label>Category</label><input id="pCategory" placeholder="Kitchen storage"></div><div class="field"><label>SKU</label><input id="pSku" placeholder="NX-001"></div>
+<div class="field"><label>Original price (₹)</label><input id="pMrp" type="number" min="0" value="0"></div><div class="field"><label>Selling price (₹) *</label><input id="pPrice" type="number" min="0" required></div>
+<div class="field"><label>Product cost (₹)</label><input id="pCost" type="number" min="0" value="0"></div><div class="field"><label>Stock quantity</label><input id="pStock" type="number" min="0" value="0"></div></div>
+<div class="field"><label>Short description</label><textarea id="pDesc" placeholder="Describe the product accurately"></textarea></div>
+<div class="field"><label>Image URL (optional)</label><input id="pImage" type="url" placeholder="https://…"></div>
+<div class="actions"><button class="btn primary" type="submit">Save Product Draft</button><button class="btn outline" type="button" onclick="closeModal('productModal')">Cancel</button></div>
+</form></div></div>
+<div class="modalback" id="comboModal"><div class="modal"><div class="modalhead"><h2>Create Combo Draft</h2><button class="x" onclick="closeModal('comboModal')">✕</button></div><form id="comboForm">
+<div class="field"><label>Combo name *</label><input id="cName" required placeholder="e.g. Kitchen Essentials Combo"></div>
+<div class="field"><label>Description</label><textarea id="cDesc" placeholder="What is included in this combo?"></textarea></div>
+<div class="formgrid"><div class="field"><label>Selling price (₹) *</label><input id="cPrice" type="number" min="0" required></div><div class="field"><label>Total cost (₹)</label><input id="cCost" type="number" min="0" value="0"></div></div>
+<div class="field"><label>Included products (comma separated)</label><input id="cItems" placeholder="Product A, Product B"></div>
+<div class="actions"><button class="btn primary" type="submit">Save Combo Draft</button><button class="btn outline" type="button" onclick="closeModal('comboModal')">Cancel</button></div>
+</form></div></div>
+<div class="modalback" id="previewModal"><div class="modal"><div class="modalhead"><h2>Website Preview</h2><button class="x" onclick="closeModal('previewModal')">✕</button></div><div class="preview"><div class="previewhero"><div style="font-size:10px;letter-spacing:1.4px">NEXVESS.IN</div><h2 id="prevHeading">Kitchen Essentials, Made Better</h2><p id="prevDesc"></p><span style="font-size:10px;color:#d9c7eb">PREVIEW ONLY · NOT PUBLISHED</span></div><b>Preview appearance</b><p class="muted" style="font-size:12px">This is a content preview. It does not modify the live website.</p></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+let products=JSON.parse(localStorage.getItem('nexvess_owner_products')||'[]');
+let combos=JSON.parse(localStorage.getItem('nexvess_owner_combos')||'[]');
+function persist(){localStorage.setItem('nexvess_owner_products',JSON.stringify(products));localStorage.setItem('nexvess_owner_combos',JSON.stringify(combos));refresh()}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function go(page){document.querySelectorAll('[id^="page-"]').forEach(x=>x.classList.add('hidden'));$('page-'+page).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('crumb').textContent=({overview:'Overview',products:'Products',combos:'Combo Sets',orders:'Orders',inventory:'Inventory',website:'Website Editor',customer:'Customer App',settings:'Settings'})[page];$('side').classList.remove('open');if(page==='products')renderProducts();if(page==='combos')renderCombos();if(page==='inventory')renderInventory()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+$('menuBtn').onclick=()=>$('side').classList.toggle('open');
+function openProduct(id){$('productForm').reset();$('editProductId').value='';$('productModalTitle').textContent='Add Product Draft';$('pMrp').value=0;$('pCost').value=0;$('pStock').value=0;if(id){let p=products.find(x=>x.id===id);if(!p)return;$('editProductId').value=id;$('productModalTitle').textContent='Edit Product Draft';$('pName').value=p.name;$('pCategory').value=p.category;$('pSku').value=p.sku;$('pMrp').value=p.mrp;$('pPrice').value=p.price;$('pCost').value=p.cost;$('pStock').value=p.stock;$('pDesc').value=p.desc;$('pImage').value=p.image||''}$('productModal').classList.add('open')}
+function openCombo(){$('comboForm').reset();$('comboModal').classList.add('open')}
+function closeModal(id){$(id).classList.remove('open')}
+$('productForm').addEventListener('submit',e=>{e.preventDefault();let id=$('editProductId').value||('p_'+Date.now());let item={id,name:$('pName').value.trim(),category:$('pCategory').value.trim(),sku:$('pSku').value.trim(),mrp:+$('pMrp').value,price:+$('pPrice').value,cost:+$('pCost').value,stock:+$('pStock').value,desc:$('pDesc').value.trim(),image:$('pImage').value.trim()};if(!item.name||item.price<0)return;let i=products.findIndex(x=>x.id===id);if(i>=0)products[i]=item;else products.unshift(item);persist();closeModal('productModal');toast('Product draft saved on this device')});
+$('comboForm').addEventListener('submit',e=>{e.preventDefault();combos.unshift({id:'c_'+Date.now(),name:$('cName').value.trim(),desc:$('cDesc').value.trim(),price:+$('cPrice').value,cost:+$('cCost').value,items:$('cItems').value.trim()});persist();closeModal('comboModal');toast('Combo draft saved on this device')});
+function renderProducts(){let q=($('productSearch')?.value||'').toLowerCase();let list=products.filter(p=>(p.name+' '+p.category).toLowerCase().includes(q));$('productsBody').innerHTML=list.map(p=>'<tr><td><b>'+esc(p.name)+'</b><br><small class="muted">'+esc(p.sku||'No SKU')+'</small></td><td>'+esc(p.category||'—')+'</td><td>₹'+p.price.toLocaleString('en-IN')+'</td><td>₹'+p.cost.toLocaleString('en-IN')+'</td><td>'+p.stock+'</td><td><div class="actions"><button class="btn light" onclick="openProduct(\''+p.id+'\')">Edit</button><button class="btn danger" onclick="deleteProduct(\''+p.id+'\')">Delete</button></div></td></tr>').join('');$('productsEmpty').classList.toggle('hidden',list.length>0);$('productCount').textContent=products.length+' saved drafts'}
+function renderCombos(){$('combosBody').innerHTML=combos.map(c=>'<tr><td><b>'+esc(c.name)+'</b></td><td>'+esc(c.desc||c.items||'—')+'</td><td>₹'+c.price.toLocaleString('en-IN')+'</td><td>₹'+c.cost.toLocaleString('en-IN')+'</td><td><button class="btn danger" onclick="deleteCombo(\''+c.id+'\')">Delete</button></td></tr>').join('');$('combosEmpty').classList.toggle('hidden',combos.length>0)}
+function deleteProduct(id){if(confirm('Delete this local product draft?')){products=products.filter(p=>p.id!==id);persist();toast('Draft deleted')}}
+function deleteCombo(id){if(confirm('Delete this local combo draft?')){combos=combos.filter(c=>c.id!==id);persist();toast('Combo draft deleted')}}
+function renderInventory(){let units=products.reduce((a,p)=>a+p.stock,0),low=products.filter(p=>p.stock>0&&p.stock<=5).length,out=products.filter(p=>p.stock===0).length;$('stockSkus').textContent=products.length;$('stockUnits').textContent=units;$('stockLow').textContent=low;$('stockOut').textContent=out;$('stockBody').innerHTML=products.map(p=>'<tr><td>'+esc(p.name)+'</td><td>'+esc(p.sku||'—')+'</td><td>'+p.stock+'</td><td>'+(p.stock===0?'<span style="color:#a43e3e">Out of stock</span>':p.stock<=5?'<span style="color:#98651b">Low stock</span>':'<span style="color:#247b55">In stock</span>')+'</td></tr>').join('');$('stockEmpty').classList.toggle('hidden',products.length>0)}
+function refresh(){$('statProducts').textContent=products.length;$('statCombos').textContent=combos.length;$('recentProducts').innerHTML=products.length?'<div class="tablewrap"><table><thead><tr><th>Product</th><th>Price</th><th>Stock</th></tr></thead><tbody>'+products.slice(0,5).map(p=>'<tr><td>'+esc(p.name)+'</td><td>₹'+p.price.toLocaleString('en-IN')+'</td><td>'+p.stock+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty"><b>No product drafts yet</b>Add your first NEXVESS product to begin.</div>';renderProducts();renderCombos();renderInventory()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveWebsiteDraft(){let d={heading:$('heroHeading').value,desc:$('heroDesc').value,primary:$('primaryColor').value,accent:$('accentColor').value};localStorage.setItem('nexvess_website_draft',JSON.stringify(d));toast('Website draft saved on this device')}
+function previewWebsite(){ $('prevHeading').textContent=$('heroHeading').value;$('prevDesc').textContent=$('heroDesc').value;$('previewModal').classList.add('open')}
+refresh();
+</script>
+</body></html>
