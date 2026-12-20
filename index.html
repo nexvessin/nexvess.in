@@ -261,6 +261,30 @@ body{background:#faf9fb;color:var(--ink)}
 .combo .buyNow:hover{background:#fff}
 .productActions .iconbtn,.comboActions .iconbtn{width:42px;height:42px}
 @media(max-width:560px){.productActions,.comboActions{grid-template-columns:1fr 1fr 36px;gap:5px}.productActions .iconbtn,.comboActions .iconbtn{width:36px;height:40px}.productActions .add,.comboActions .add,.buyNow{font-size:10px;padding:10px 4px}}
+
+/* Larger sticky NEXVESS masthead */
+.nav{position:sticky!important;top:0!important;left:auto!important;width:100%;z-index:100!important;background:#26003D!important;box-shadow:0 5px 22px rgba(18,0,35,.22);border-bottom:1px solid rgba(255,255,255,.18)!important}
+.navin{height:92px!important;gap:20px!important}
+.centerBrand{font-size:30px!important;font-weight:900!important;letter-spacing:3px!important;color:#fff!important;white-space:nowrap!important;text-shadow:0 2px 12px rgba(220,184,255,.18)}
+.brand img{width:66px!important;height:66px!important;border-radius:16px!important}
+.nav .iconbtn{width:46px!important;height:46px!important}
+.navSearch{max-width:320px!important}
+@media(max-width:850px){
+ .navin{height:82px!important;gap:12px!important}
+ .centerBrand{font-size:25px!important;letter-spacing:2px!important}
+ .brand img{width:58px!important;height:58px!important}
+ .nav .links{display:none!important}
+ .navSearch{max-width:none!important;flex:1!important}
+}
+@media(max-width:560px){
+ .navin{height:76px!important;gap:9px!important}
+ .centerBrand{font-size:20px!important;letter-spacing:1.5px!important}
+ .brand img{width:48px!important;height:48px!important;border-radius:12px!important}
+ .navSearch{min-width:0!important}
+ .navSearch input{min-width:0!important;width:100%!important;font-size:11px!important}
+ .nav .iconbtn{width:38px!important;height:38px!important}
+ .nav .actions{gap:6px!important}
+}
 </style>
 </head>
 <body>
