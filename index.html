@@ -249,6 +249,24 @@ body{overflow-x:hidden}
   .refHero::before,.refHero .refScroll,.refHero .refScroll::after{animation:none!important}
 }
 </style>
+
+<style id="nexvess-scroll-and-cards-fix">
+/* Keep the top navigation visible while the customer scrolls */
+.nav{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;z-index:100!important}
+/* Smooth animated purple atmosphere across the page; no blur or filters */
+html,body{min-height:100%;background:#17002e!important}
+body{background:linear-gradient(125deg,#17002e 0%,#260047 32%,#3b0865 58%,#17002e 100%)!important;background-size:260% 260%!important;animation:nexvessPageFlow 22s ease-in-out infinite alternate!important}
+@keyframes nexvessPageFlow{0%{background-position:0% 35%}50%{background-position:100% 65%}100%{background-position:20% 100%}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 18%,rgba(173,91,255,.24),transparent 34%),radial-gradient(ellipse at 88% 70%,rgba(108,35,190,.25),transparent 38%);background-size:160% 160%;animation:nexvessAmbient 18s ease-in-out infinite alternate}
+@keyframes nexvessAmbient{0%{background-position:0% 0%}100%{background-position:100% 100%}}
+.productCardClickable{cursor:pointer;transition:transform .22s ease,box-shadow .22s ease}
+.productCardClickable:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(0,0,0,.28)}
+.productCardClickable:focus-visible{outline:2px solid #d9aaff;outline-offset:4px}
+.productCardClickable button{position:relative;z-index:2}
+.refHero .refScroll{animation:nexvessScrollPulse 1.35s ease-in-out infinite!important}
+.refHero .refScroll::after{animation:nexvessArrowBounce 1s ease-in-out infinite!important}
+@media(prefers-reduced-motion:reduce){body,.refHero::before,.refHero .refScroll,.refHero .refScroll::after,body::before{animation:none!important}.productCardClickable{transition:none}}
+</style>
 </head>
 <body>
 <div class="top">₹99 fixed delivery • Online payment only • COD unavailable</div>
@@ -321,7 +339,7 @@ body{overflow-x:hidden}
         </div>
         <div class="detailActions">
           <button class="detailAdd" onclick="detailAddToCart()">Add to Cart</button>
-          <button class="detailBuy" onclick="detailBuyNow()">Order Now</button>
+          <button class="detailBuy" onclick="detailBuyNow()">Buy Now</button>
         </div>
       </section>
     </div>
@@ -401,13 +419,12 @@ function renderProducts(){
   if(sort==='low')list.sort((a,b)=>a.price-b.price);
   if(sort==='high')list.sort((a,b)=>b.price-a.price);
   if(sort==='az')list.sort((a,b)=>a.name.localeCompare(b.name));
-  grid.innerHTML=list.map(p=>`<article class="card reveal">
-    <div class="pic">${p.img ? `<img src="${p.img}" alt="${p.name}" onclick="openProductDetail('${p.id}')" class="clickableProductImage">` : `<div class="logoPlaceholder productPlaceholder"><span>PRODUCT<br><small>Add photo later</small></span></div>`}</div>
+  grid.innerHTML=list.map(p=>`<article class="card reveal productCardClickable" onclick="openProductDetail('${p.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetail('${p.id}')}">
+    <div class="pic">${p.img ? `<img src="${p.img}" alt="${p.name}" class="clickableProductImage">` : `<div class="logoPlaceholder productPlaceholder"><span>PRODUCT<br><small>Add photo later</small></span></div>`}</div>
     <div class="body"><span class="tag">${p.cat}</span>
-    <h3 onclick="openProductDetail('${p.id}')" class="clickableProductName">${p.name}</h3>
+    <h3 class="clickableProductName">${p.name}</h3>
     <p>${p.desc}</p><div class="price"><span class="old">${money(p.mrp)}</span><span class="new">${money(p.price)}</span></div>
-    <div style="display:flex;gap:8px"><button class="add" onclick="add('${p.id}')">Add to Cart</button><button class="iconbtn" onclick="wish('${p.id}')" aria-label="Wishlist">${wishlist.some(x=>x.key==='product:'+p.id)?'♥':'♡'}</button></div>
-    <button class="btn" style="width:100%;margin-top:8px;background:var(--d);color:#fff" onclick="direct('${p.id}')">Order Now</button>
+    <div style="display:flex;gap:8px"><button class="add" onclick="event.stopPropagation();add('${p.id}')">Add to Cart</button><button class="iconbtn" onclick="event.stopPropagation();wish('${p.id}')" aria-label="Wishlist">${wishlist.some(x=>x.key==='product:'+p.id)?'♥':'♡'}</button></div>
     </div></article>`).join('')||'<p style="color:var(--muted)">No matching products.</p>';
   observeReveals();
 }
@@ -428,7 +445,7 @@ function renderCombos(){
           <button class="add" onclick="event.stopPropagation();addCombo(${i})">Add Combo to Cart</button>
           <button class="iconbtn comboWish" onclick="event.stopPropagation();wishCombo(${i})" aria-label="Add combo to wishlist" title="Add to Wishlist">${wishlist.some(x=>x.key==='combo:'+i)?'♥':'♡'}</button>
         </div>
-        <button class="btn comboOrderBtn" onclick="event.stopPropagation();buyCombo(${i})">Order Now</button>
+        
       </div>
     </article>`
   }).join('');
