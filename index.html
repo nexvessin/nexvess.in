@@ -266,6 +266,59 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .refHero .refScroll{animation:nexvessScrollPulse 1.35s ease-in-out infinite!important}
 .refHero .refScroll::after{animation:nexvessArrowBounce 1s ease-in-out infinite!important}
 @media(prefers-reduced-motion:reduce){body,.refHero::before,.refHero .refScroll,.refHero .refScroll::after,body::before{animation:none!important}.productCardClickable{transition:none}}
+
+<style id="nexvess-final-interaction-fix">
+/* Sticky navigation stays in the page flow and follows scrolling */
+.nav{
+  position:sticky!important;
+  top:0!important;
+  left:auto!important;
+  right:auto!important;
+  width:100%!important;
+  z-index:1000!important;
+  background:rgba(23,0,46,.97)!important;
+  border-bottom:1px solid rgba(220,190,255,.24)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.18)!important;
+}
+#products,#combos,#about{scroll-margin-top:86px}
+/* Continuous, visible purple background movement without blur */
+html,body{background:#17002e!important}
+body{
+  background:linear-gradient(115deg,#17002e 0%,#2b0750 24%,#4a1475 50%,#260047 76%,#17002e 100%)!important;
+  background-size:350% 350%!important;
+  animation:nexvessBackgroundDrift 18s ease-in-out infinite alternate!important;
+}
+@keyframes nexvessBackgroundDrift{
+  0%{background-position:0% 35%}
+  50%{background-position:100% 65%}
+  100%{background-position:20% 100%}
+}
+/* Animate the existing scroll control only; do not create another one */
+.refHero .refScroll{
+  animation:nexvessScrollPulse 1.25s ease-in-out infinite!important;
+}
+.refHero .refScroll::after{
+  animation:nexvessArrowBounce .95s ease-in-out infinite!important;
+}
+/* The full product card is the details-page target; action buttons keep their own actions */
+.productCardClickable{
+  cursor:pointer!important;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.productCardClickable:focus-visible{outline:2px solid #e2c1ff;outline-offset:4px}
+.productCardClickable button{position:relative;z-index:4}
+@media(prefers-reduced-motion:reduce){
+  body,.refHero .refScroll,.refHero .refScroll::after{animation:none!important}
+}
+</style>
+<script id="nexvess-product-card-click">
+document.addEventListener('click',function(event){
+  const card=event.target.closest('.productCardClickable[data-product-id]');
+  if(!card || event.target.closest('button,a,input,select,label')) return;
+  openProductDetail(card.dataset.productId);
+});
+</script>
 </style>
 </head>
 <body>
@@ -419,7 +472,7 @@ function renderProducts(){
   if(sort==='low')list.sort((a,b)=>a.price-b.price);
   if(sort==='high')list.sort((a,b)=>b.price-a.price);
   if(sort==='az')list.sort((a,b)=>a.name.localeCompare(b.name));
-  grid.innerHTML=list.map(p=>`<article class="card reveal productCardClickable" onclick="openProductDetail('${p.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetail('${p.id}')}">
+  grid.innerHTML=list.map(p=>`<article class="card reveal productCardClickable" data-product-id="${p.id}" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetail('${p.id}')}">
     <div class="pic">${p.img ? `<img src="${p.img}" alt="${p.name}" class="clickableProductImage">` : `<div class="logoPlaceholder productPlaceholder"><span>PRODUCT<br><small>Add photo later</small></span></div>`}</div>
     <div class="body"><span class="tag">${p.cat}</span>
     <h3 class="clickableProductName">${p.name}</h3>
