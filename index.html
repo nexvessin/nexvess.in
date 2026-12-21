@@ -423,6 +423,28 @@ input::placeholder,textarea::placeholder{color:#cbb7d9!important}
  tick();
 })();
 </script>
+<style id="nexvess-original-background-motion">
+/* Animate only the existing hero background image; keep all text, buttons and layout unchanged. */
+.refHero{
+  background-size:108% 108%!important;
+  background-position:50% 50%!important;
+  animation:nexvessOriginalBackgroundMotion 24s ease-in-out infinite alternate!important;
+}
+@keyframes nexvessOriginalBackgroundMotion{
+  0%{background-size:108% 108%;background-position:48% 48%}
+  50%{background-size:114% 114%;background-position:52% 51%}
+  100%{background-size:108% 108%;background-position:50% 50%}
+}
+@media(max-width:600px){
+ .refHero{background-size:108% 108%!important}
+ @keyframes nexvessOriginalBackgroundMotion{
+  0%{background-size:108% 108%;background-position:49% 49%}
+  50%{background-size:114% 114%;background-position:51% 51%}
+  100%{background-size:108% 108%;background-position:50% 50%}
+ }
+}
+@media(prefers-reduced-motion:reduce){.refHero{animation:none!important;background-size:cover!important}}
+</style>
 </head>
 <body>
 <div class="top">₹99 fixed delivery • Online payment only • COD unavailable</div>
