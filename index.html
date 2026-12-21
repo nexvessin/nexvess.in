@@ -887,31 +887,36 @@ body{
 @media(max-width:600px){.nexvess-hero-typing{top:76%;font-size:15px;width:90%}}
 @media(prefers-reduced-motion:reduce){body,.refHero::before,.nexvess-hero-typing i{animation:none!important}}
 </style>
-<script id="nexvess-typing-rotator-v2">
-(function(){
- const phrases=[
-  'Smart solutions for every kitchen',
-  'Make everyday cooking effortless',
-  'Style meets everyday convenience',
-  'Upgrade the way you organise',
-  'Discover essentials you will love'
- ];
- let index=0,pos=0,deleting=false;
- function tick(){
-  const el=document.getElementById('nexvessTypingLine');
-  if(!el)return;
-  const word=phrases[index];
-  if(!deleting){
-   pos=Math.min(pos+1,word.length);el.textContent=word.slice(0,pos);
-   if(pos===word.length){deleting=true;setTimeout(tick,1500);return}
-  }else{
-   pos=Math.max(0,pos-1);el.textContent=word.slice(0,pos);
-   if(pos===0){deleting=false;index=(index+1)%phrases.length}
-  }
-  setTimeout(tick,deleting?38:72);
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tick,{once:true});
- else tick();
-})();
-</script>
+
+
+<style id="nexvess-actually-final-hero-motion">
+/* Final cascade override: preserve the existing hero image and animate its position/scale. */
+header.refHero#home{
+ background-size:108% 108%!important;
+ background-position:50% 48%!important;
+ animation:nexvessHeroImageMotionFinal 18s ease-in-out infinite alternate!important;
+}
+@keyframes nexvessHeroImageMotionFinal{
+ 0%{background-size:108% 108%;background-position:47% 48%}
+ 50%{background-size:116% 116%;background-position:53% 52%}
+ 100%{background-size:108% 108%;background-position:50% 48%}
+}
+/* Keep the tagline fixed; animate only the supporting line beneath it. */
+header.refHero#home .nexvess-hero-copy h1{position:relative!important}
+header.refHero#home .nexvess-hero-typing{
+ position:absolute!important;left:50%!important;top:calc(27% + clamp(100px, 15vw, 170px))!important;
+ transform:translateX(-50%)!important;width:min(88%,720px)!important;
+ margin:12px auto 0!important;text-align:center!important;
+}
+@media(max-width:600px){
+ header.refHero#home{animation-duration:22s!important}
+ header.refHero#home .nexvess-hero-copy{top:25%!important}
+ header.refHero#home .nexvess-hero-typing{top:calc(25% + 125px)!important;width:90%!important}
+}
+@media(prefers-reduced-motion:reduce){
+ header.refHero#home{animation:none!important;background-size:cover!important}
+ header.refHero#home .nexvess-hero-typing i{animation:none!important}
+}
+</style>
+
 </body></html>
