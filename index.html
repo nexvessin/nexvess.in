@@ -286,6 +286,25 @@ body{
 }
 @media(prefers-reduced-motion:reduce){.refHero{animation:none!important}}
 </style>
+<style id="nexvess-home-hero-photo-background">
+/* Photo-led homepage hero: real kitchen image with a subtle purple brand tint */
+.refHero{
+  background-color:#160025!important;
+  background-image:
+    linear-gradient(125deg,rgba(20,0,38,.64),rgba(54,0,86,.38),rgba(18,0,32,.62)),
+    url("https://images.unsplash.com/photo-1771862956371-6fe980556328?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2400")!important;
+  background-size:190% 190%,cover!important;
+  background-position:0% 50%,center center!important;
+  background-repeat:no-repeat!important;
+  animation:nexvessHeroPhotoTint 22s ease-in-out infinite alternate!important;
+}
+@keyframes nexvessHeroPhotoTint{
+  0%{background-position:0% 50%,center center}
+  50%{background-position:100% 45%,center center}
+  100%{background-position:25% 60%,center center}
+}
+@media(prefers-reduced-motion:reduce){.refHero{animation:none!important}}
+</style>
 <script id="nexvess-product-card-click">
 document.addEventListener('click',function(event){
   const card=event.target.closest('.productCardClickable[data-product-id]');
