@@ -450,6 +450,74 @@ body{background:#100018;color:#fff}
 .shopScrollDown b{width:44px!important;height:44px!important}
 }
 </style>
+
+<style id="nexvess-clean-hero-final">
+/* Header: separate logo/title/actions row from search row */
+.nav .navin{
+ display:grid!important;
+ grid-template-columns:72px minmax(0,1fr) 108px!important;
+ grid-template-rows:72px 58px!important;
+ align-items:center!important;
+ gap:8px 8px!important;
+ padding:10px 0 12px!important;
+ min-height:0!important;
+}
+.nav .brand{grid-column:1!important;grid-row:1!important;position:static!important;align-self:center!important}
+.nav .brand img{width:60px!important;height:60px!important;object-fit:contain!important}
+.nav .centerBrand{
+ position:static!important;inset:auto!important;transform:none!important;
+ grid-column:2!important;grid-row:1!important;justify-self:center!important;align-self:center!important;
+ margin:0!important;white-space:nowrap!important;font-size:clamp(21px,5.4vw,31px)!important;line-height:1!important;
+}
+.nav .actions{grid-column:3!important;grid-row:1!important;position:static!important;display:flex!important;justify-self:end!important;gap:6px!important}
+.nav .iconbtn{width:48px!important;height:48px!important}
+.nav .navSearch{grid-column:1/4!important;grid-row:2!important;width:100%!important;height:56px!important;margin:0!important}
+.nav .navSearch button{width:60px!important;flex:0 0 60px!important}
+.nav .links{display:none!important}
+
+/* Use the designed purple kitchen illustration, not the corrupted/abstract image */
+.shopHero{
+ background-image:linear-gradient(90deg,rgba(18,0,31,.82) 0%,rgba(25,0,42,.62) 52%,rgba(28,0,45,.34) 100%),url("assets/nexvess-purple-kitchen-bg.svg")!important;
+ background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;
+ animation:none!important;overflow:hidden!important;
+}
+.shopHeroIn{
+ width:min(92%,1180px)!important;min-height:850px!important;
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;
+ gap:0!important;padding:46px 0 96px!important;position:relative!important;
+}
+.shopHeroCopy{width:100%!important;max-width:760px!important;position:relative!important;z-index:2!important}
+.shopEyebrow{display:block!important;font-size:12px!important;letter-spacing:4px!important}
+.shopHero h1{margin:145px 0 22px!important;font-size:clamp(42px,8vw,72px)!important;line-height:1.04!important;letter-spacing:-1.5px!important}
+.shopHeroCopy p{max-width:620px!important;font-size:clamp(16px,2.2vw,21px)!important;line-height:1.55!important;margin:0!important}
+.shopHeroActions{display:flex!important;flex-wrap:wrap!important;gap:12px!important;margin-top:28px!important}
+.shopPrimary,.shopSecondary{min-height:52px!important;padding:14px 22px!important;font-size:15px!important}
+.shopHeroNote{display:none!important}
+.shopScrollDown{
+ position:static!important;inset:auto!important;transform:none!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;
+ margin:38px auto 0!important;font-size:14px!important;letter-spacing:.5px!important;
+}
+.shopScrollDown b{width:46px!important;height:46px!important;font-size:30px!important}
+.shopHeroArt{display:none!important}
+@media(max-width:600px){
+ .nav .navin{width:92%!important;grid-template-columns:58px minmax(0,1fr) 104px!important;grid-template-rows:68px 56px!important;gap:6px 5px!important;padding:8px 0 10px!important}
+ .nav .brand img{width:52px!important;height:52px!important}
+ .nav .centerBrand{font-size:clamp(19px,5.3vw,25px)!important;letter-spacing:.3px!important}
+ .nav .actions{gap:5px!important}
+ .nav .iconbtn{width:46px!important;height:46px!important}
+ .nav .navSearch{height:54px!important}
+ .nav .navSearch input{font-size:16px!important;padding:0 14px!important}
+ .nav .navSearch button{width:56px!important;flex-basis:56px!important}
+ .shopHeroIn{width:92%!important;min-height:820px!important;padding:38px 0 82px!important}
+ .shopEyebrow{font-size:11px!important;letter-spacing:3px!important}
+ .shopHero h1{margin:145px 0 22px!important;font-size:clamp(40px,10vw,58px)!important;line-height:1.04!important}
+ .shopHeroCopy p{font-size:17px!important;line-height:1.55!important}
+ .shopHeroActions{gap:10px!important;margin-top:25px!important}
+ .shopPrimary,.shopSecondary{min-height:50px!important;padding:13px 16px!important;font-size:14px!important}
+ .shopScrollDown{margin-top:34px!important}
+}
+</style>
 </head>
 <body>
 <div class="top"><span id="storeTagline">Kitchen Essentials, Made Better</span> · <span id="deliveryBanner">₹99 delivery</span> · Online payment only · COD unavailable</div>
