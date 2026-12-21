@@ -207,47 +207,10 @@ body{overflow-x:hidden}
 <style>.aboutLogoFill img{display:block;width:100%;height:100%;object-fit:cover!important}</style>
 
 <style id="nexvess-animated-hero">
-/* Soft animated purple atmosphere; original hero artwork remains visible */
-.refHero{isolation:isolate}
-.refHero::before{
-  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:
-    radial-gradient(ellipse at 14% 22%,rgba(190,120,255,.20),transparent 34%),
-    radial-gradient(ellipse at 86% 72%,rgba(116,42,205,.18),transparent 36%),
-    linear-gradient(115deg,rgba(25,0,48,.04),rgba(126,55,190,.10),rgba(25,0,48,.04));
-  background-size:160% 160%;animation:nexvessBgFlow 14s ease-in-out infinite alternate;
-}
-@keyframes nexvessBgFlow{
-  0%{background-position:0% 20%;opacity:.55}
-  50%{background-position:100% 70%;opacity:.9}
-  100%{background-position:35% 100%;opacity:.65}
-}
-.refHero .refHot{z-index:3}
-.refHero .refScroll{
-  border-radius:999px;
-  animation:nexvessScrollPulse 1.8s ease-in-out infinite;
-  outline:1px solid rgba(255,255,255,.32);
-  outline-offset:-5px;
-}
-.refHero .refScroll::after{
-  content:"↓";position:absolute;left:50%;bottom:7%;transform:translateX(-50%);
-  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
-  color:#fff;font:700 25px/1 Inter,Arial,sans-serif;
-  background:rgba(42,8,75,.48);border:1px solid rgba(255,255,255,.7);
-  box-shadow:0 0 0 0 rgba(222,190,255,.45);
-  animation:nexvessArrowBounce 1.35s ease-in-out infinite;
-}
-@keyframes nexvessScrollPulse{
-  0%,100%{transform:translateY(0);filter:drop-shadow(0 0 0 rgba(215,175,255,0))}
-  50%{transform:translateY(5px);filter:drop-shadow(0 5px 12px rgba(215,175,255,.45))}
-}
-@keyframes nexvessArrowBounce{
-  0%,100%{transform:translate(-50%,0);box-shadow:0 0 0 0 rgba(222,190,255,.38)}
-  55%{transform:translate(-50%,7px);box-shadow:0 0 0 10px rgba(222,190,255,0)}
-}
-@media(prefers-reduced-motion:reduce){
-  .refHero::before,.refHero .refScroll,.refHero .refScroll::after{animation:none!important}
-}
+/* Keep the original hero artwork clear; remove the scroll button completely */
+.refHero::before{content:none!important}
+.refHero .refScroll{display:none!important;animation:none!important}
+.refHero .refScroll::after{content:none!important;animation:none!important}
 </style>
 
 <style id="nexvess-scroll-and-cards-fix">
@@ -268,49 +231,39 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media(prefers-reduced-motion:reduce){body,.refHero::before,.refHero .refScroll,.refHero .refScroll::after,body::before{animation:none!important}.productCardClickable{transition:none}}
 
 <style id="nexvess-final-interaction-fix">
-/* Sticky navigation stays in the page flow and follows scrolling */
+/* Sticky navigation */
 .nav{
-  position:sticky!important;
-  top:0!important;
-  left:auto!important;
-  right:auto!important;
-  width:100%!important;
-  z-index:1000!important;
+  position:sticky!important;top:0!important;left:auto!important;right:auto!important;
+  width:100%!important;z-index:1000!important;
   background:rgba(23,0,46,.97)!important;
   border-bottom:1px solid rgba(220,190,255,.24)!important;
   box-shadow:0 8px 24px rgba(0,0,0,.18)!important;
 }
 #products,#combos,#about{scroll-margin-top:86px}
-/* Continuous, visible purple background movement without blur */
-html,body{background:#17002e!important}
+/* New animated deep-purple background for the page sections */
+html,body{background:#160025!important}
 body{
-  background:linear-gradient(115deg,#17002e 0%,#2b0750 24%,#4a1475 50%,#260047 76%,#17002e 100%)!important;
-  background-size:350% 350%!important;
-  animation:nexvessBackgroundDrift 18s ease-in-out infinite alternate!important;
+  position:relative;
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(115,35,170,.38),transparent 38%),
+    radial-gradient(ellipse at 88% 42%,rgba(75,20,125,.42),transparent 42%),
+    radial-gradient(ellipse at 48% 92%,rgba(135,55,190,.24),transparent 40%),
+    linear-gradient(135deg,#160025 0%,#260044 36%,#19002f 68%,#310052 100%)!important;
+  background-size:180% 180%,170% 170%,190% 190%,100% 100%!important;
+  animation:nexvessNewPurpleAtmosphere 22s ease-in-out infinite alternate!important;
 }
-@keyframes nexvessBackgroundDrift{
-  0%{background-position:0% 35%}
-  50%{background-position:100% 65%}
-  100%{background-position:20% 100%}
+@keyframes nexvessNewPurpleAtmosphere{
+  0%{background-position:0% 0%,100% 15%,45% 100%,50% 50%}
+  50%{background-position:75% 35%,15% 75%,90% 10%,50% 50%}
+  100%{background-position:15% 100%,85% 0%,0% 55%,50% 50%}
 }
-/* Animate the existing scroll control only; do not create another one */
-.refHero .refScroll{
-  animation:nexvessScrollPulse 1.25s ease-in-out infinite!important;
-}
-.refHero .refScroll::after{
-  animation:nexvessArrowBounce .95s ease-in-out infinite!important;
-}
-/* The full product card is the details-page target; action buttons keep their own actions */
+/* Whole product card opens its details; inner action buttons retain their own actions */
 .productCardClickable{
-  cursor:pointer!important;
-  -webkit-tap-highlight-color:transparent;
-  touch-action:manipulation;
+  cursor:pointer!important;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
 }
 .productCardClickable:focus-visible{outline:2px solid #e2c1ff;outline-offset:4px}
 .productCardClickable button{position:relative;z-index:4}
-@media(prefers-reduced-motion:reduce){
-  body,.refHero .refScroll,.refHero .refScroll::after{animation:none!important}
-}
+@media(prefers-reduced-motion:reduce){body{animation:none!important}}
 </style>
 <script id="nexvess-product-card-click">
 document.addEventListener('click',function(event){
@@ -331,7 +284,7 @@ document.addEventListener('click',function(event){
 <a class="refHot refMenu" href="#products" aria-label="Menu"></a>
 <a class="refHot refShop" href="#products" aria-label="Shop Products"></a>
 <a class="refHot refCombos" href="#combos" aria-label="Explore Combos"></a>
-<a class="refHot refScroll" href="#products" aria-label="Scroll down"></a>
+
 </header>
 <div class="trust"><div class="container trustin"><div class="trustItem">✓ <span><b>Curated</b>Practical products</span></div><div class="trustItem">✓ <span><b>Secure checkout</b>Simple order flow</span></div><div class="trustItem">✓ <span><b>₹99 delivery</b>Fixed charge</span></div><div class="trustItem">✓ <span><b>Support</b>WhatsApp available</span></div></div></div>
 <section class="section" id="products"><div class="container"><div class="sectionHead"><div><div class="kicker">Shop collection</div><h2>Individual Products</h2></div><p>Choose an individual kitchen essential or build a better-value combo. Product photos stay separate — each item has its own card.</p></div><div class="search"><input id="search" placeholder="Search products…" oninput="renderProducts()"><select id="sort" aria-label="Sort products" onchange="renderProducts()"><option value="featured">Sort: Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="az">Name: A to Z</option></select></div><div class="chips"><button class="chip active" data-cat="all" onclick="setCat('all',this)">All</button><button class="chip" data-cat="storage" onclick="setCat('storage',this)">Storage</button><button class="chip" data-cat="spice" onclick="setCat('spice',this)">Spice</button><button class="chip" data-cat="cleaning" onclick="setCat('cleaning',this)">Cleaning</button><button class="chip" data-cat="tools" onclick="setCat('tools',this)">Tools</button></div><div class="grid" id="productGrid" style="margin-top:22px"></div></div></section>
