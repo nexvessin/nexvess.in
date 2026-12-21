@@ -518,6 +518,38 @@ body{background:#100018;color:#fff}
  .shopScrollDown{margin-top:34px!important}
 }
 </style>
+
+<style id="nexvess-background-scroll-fix-20261221">
+.shopHero{
+ background-color:#220033!important;
+ background-image:linear-gradient(90deg,rgba(18,0,31,.30) 0%,rgba(25,0,42,.16) 52%,rgba(28,0,45,.08) 100%),url("./assets/nexvess-purple-kitchen-bg.svg?v=4")!important;
+ background-size:cover!important;background-position:center 56%!important;background-repeat:no-repeat!important;
+}
+.shopHeroIn{min-height:900px!important;padding-bottom:52px!important}
+.shopHeroCopy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;position:relative!important;z-index:2!important}
+.shopHeroActions{order:2!important;position:relative!important;z-index:3!important;margin-top:26px!important}
+.shopScrollDown{
+ position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+ transform:none!important;order:3!important;align-self:center!important;display:flex!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ width:max-content!important;margin:30px auto 0!important;gap:7px!important;
+ font-size:14px!important;line-height:1.2!important;white-space:nowrap!important;
+}
+.shopScrollDown b{
+ display:grid!important;place-items:center!important;width:46px!important;height:46px!important;
+ border:2px solid #b34cff!important;border-radius:50%!important;font-size:30px!important;
+ line-height:1!important;animation:nexvessScrollCue 1.7s ease-in-out infinite!important;
+}
+.shopHeroNote{display:none!important}
+@media(max-width:600px){
+ .shopHero{background-position:65% center!important}
+ .shopHeroIn{min-height:850px!important;padding-top:38px!important;padding-bottom:38px!important}
+ .shopHero h1{margin-top:125px!important}
+ .shopHeroActions{margin-top:26px!important}
+ .shopScrollDown{margin-top:28px!important;font-size:14px!important}
+ .shopScrollDown b{width:44px!important;height:44px!important}
+}
+</style>
 </head>
 <body>
 <div class="top"><span id="storeTagline">Kitchen Essentials, Made Better</span> · <span id="deliveryBanner">₹99 delivery</span> · Online payment only · COD unavailable</div>
