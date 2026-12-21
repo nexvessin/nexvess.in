@@ -204,6 +204,24 @@ body{overflow-x:hidden}
 @media(max-width:560px){.comboActions .add{padding:10px 6px;font-size:12px}.comboWish{flex-basis:58px;width:58px!important;height:58px!important}.comboOrderBtn{padding:13px 10px!important}}
 </style>
 
+<style>
+/* Requested sticky navigation and product detail actions */
+.nav{position:sticky!important;top:0!important;left:auto!important;width:100%!important;z-index:100!important}
+.productCardClickable{cursor:pointer}
+.productCardClickable .pic,.productCardClickable .body{cursor:pointer}
+.productCardClickable .add,.productCardClickable .iconbtn{position:relative;z-index:2}
+.productDetail .detailActions{
+ position:sticky!important;bottom:0!important;z-index:25!important;
+ display:flex!important;gap:10px!important;padding:12px 14px!important;
+ margin:18px -14px -14px!important;
+ background:rgba(35,8,61,.97)!important;
+ border-top:1px solid rgba(220,190,255,.24)!important;
+ backdrop-filter:blur(12px)!important;
+ padding-bottom:calc(12px + env(safe-area-inset-bottom))!important
+}
+.productDetail .detailActions button{flex:1!important;min-height:48px!important}
+@media(max-width:560px){.productDetail .detailActions{margin-left:-10px!important;margin-right:-10px!important}}
+</style>
 <style>.aboutLogoFill img{display:block;width:100%;height:100%;object-fit:cover!important}</style>
 </head>
 <body>
@@ -357,13 +375,12 @@ function renderProducts(){
   if(sort==='low')list.sort((a,b)=>a.price-b.price);
   if(sort==='high')list.sort((a,b)=>b.price-a.price);
   if(sort==='az')list.sort((a,b)=>a.name.localeCompare(b.name));
-  grid.innerHTML=list.map(p=>`<article class="card reveal">
-    <div class="pic">${p.img ? `<img src="${p.img}" alt="${p.name}" onclick="openProductDetail('${p.id}')" class="clickableProductImage">` : `<div class="logoPlaceholder productPlaceholder"><span>PRODUCT<br><small>Add photo later</small></span></div>`}</div>
+  grid.innerHTML=list.map(p=>`<article class="card reveal productCardClickable" onclick="openProductDetail('${p.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetail('${p.id}')}">
+    <div class="pic">${p.img ? `<img src="${p.img}" alt="${p.name}" class="clickableProductImage">` : `<div class="logoPlaceholder productPlaceholder"><span>PRODUCT<br><small>Add photo later</small></span></div>`}</div>
     <div class="body"><span class="tag">${p.cat}</span>
-    <h3 onclick="openProductDetail('${p.id}')" class="clickableProductName">${p.name}</h3>
+    <h3 class="clickableProductName">${p.name}</h3>
     <p>${p.desc}</p><div class="price"><span class="old">${money(p.mrp)}</span><span class="new">${money(p.price)}</span></div>
-    <div style="display:flex;gap:8px"><button class="add" onclick="add('${p.id}')">Add to Cart</button><button class="iconbtn" onclick="wish('${p.id}')" aria-label="Wishlist">${wishlist.some(x=>x.key==='product:'+p.id)?'♥':'♡'}</button></div>
-    <button class="btn" style="width:100%;margin-top:8px;background:var(--d);color:#fff" onclick="direct('${p.id}')">Order Now</button>
+    <div style="display:flex;gap:8px"><button class="add" onclick="event.stopPropagation();add('${p.id}')">Add to Cart</button><button class="iconbtn" onclick="event.stopPropagation();wish('${p.id}')" aria-label="Wishlist">${wishlist.some(x=>x.key==='product:'+p.id)?'♥':'♡'}</button></div> 
     </div></article>`).join('')||'<p style="color:var(--muted)">No matching products.</p>';
   observeReveals();
 }
