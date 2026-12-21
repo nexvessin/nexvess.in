@@ -265,6 +265,27 @@ body{
 .productCardClickable button{position:relative;z-index:4}
 @media(prefers-reduced-motion:reduce){body{animation:none!important}}
 </style>
+<style id="nexvess-home-hero-background-v2">
+/* Replace only the homepage hero artwork with a clean animated purple atmosphere */
+.refHero{
+  background-color:#160025!important;
+  background-image:
+    radial-gradient(ellipse at 18% 22%,rgba(164,76,255,.42),transparent 34%),
+    radial-gradient(ellipse at 82% 68%,rgba(105,38,190,.38),transparent 38%),
+    radial-gradient(ellipse at 55% 5%,rgba(210,160,255,.16),transparent 30%),
+    linear-gradient(125deg,#12001f 0%,#260044 38%,#3a0860 68%,#170027 100%)!important;
+  background-size:190% 190%,180% 180%,170% 170%,220% 220%!important;
+  background-position:0% 10%,100% 90%,50% 0%,0% 50%!important;
+  animation:nexvessHeroPurpleFlow 24s ease-in-out infinite alternate!important;
+  background-repeat:no-repeat!important;
+}
+@keyframes nexvessHeroPurpleFlow{
+  0%{background-position:0% 10%,100% 90%,50% 0%,0% 50%}
+  50%{background-position:75% 55%,15% 30%,85% 70%,100% 50%}
+  100%{background-position:25% 100%,85% 0%,10% 35%,20% 50%}
+}
+@media(prefers-reduced-motion:reduce){.refHero{animation:none!important}}
+</style>
 <script id="nexvess-product-card-click">
 document.addEventListener('click',function(event){
   const card=event.target.closest('.productCardClickable[data-product-id]');
