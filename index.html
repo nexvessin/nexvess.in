@@ -352,6 +352,77 @@ input::placeholder,textarea::placeholder{color:#cbb7d9!important}
 .nav{background:#200034!important}
 @media(prefers-reduced-motion:reduce){body{animation:none!important}}
 </style>
+<style id="nexvess-hero-complete-repair">
+/* Keep the original kitchen artwork visible while restoring the full hero content. */
+.refHero{
+  min-height:100svh!important;height:100svh!important;overflow:hidden!important;
+  background-color:#26003d!important;background-blend-mode:normal!important;
+  background-size:cover!important;background-position:center center!important;
+  display:block!important;isolation:isolate;
+}
+.refHero::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(115deg,rgba(24,0,39,.52),rgba(91,21,155,.22) 52%,rgba(24,0,39,.58));
+  background-size:180% 180%;animation:nexvessHeroTint 16s ease-in-out infinite alternate;
+}
+@keyframes nexvessHeroTint{from{background-position:0% 50%}to{background-position:100% 50%}}
+.refHero .refHot{z-index:4}
+.nexvess-hero-copy{
+  position:absolute;z-index:3;left:50%;top:27%;transform:translateX(-50%);
+  width:min(900px,88%);text-align:center;color:#fff;pointer-events:none;
+  text-shadow:0 3px 22px rgba(0,0,0,.55);
+}
+.nexvess-hero-eyebrow{font-size:12px;letter-spacing:5px;font-weight:700;margin-bottom:15px;color:#f0d9ff}
+.nexvess-hero-copy h1{
+  margin:0;color:#fff;font-family:Poppins,Inter,sans-serif;font-size:clamp(34px,6vw,70px);
+  line-height:1.12;letter-spacing:-1.8px;font-weight:800;
+}
+.nexvess-hero-copy h1 span{color:#e3baff}
+.nexvess-hero-typing{
+  min-height:30px;margin:19px auto 0;color:#fff;font-size:clamp(14px,2vw,19px);
+  font-weight:600;letter-spacing:.4px;text-align:center;
+}
+.nexvess-hero-typing i{
+  display:inline-block;width:2px;height:1.05em;background:#e3baff;margin-left:5px;
+  vertical-align:-2px;animation:nexvessCaret .75s steps(1) infinite;
+}
+@keyframes nexvessCaret{50%{opacity:0}}
+.nexvess-scroll-down{
+  position:absolute;z-index:5;left:50%;bottom:28px;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:7px;color:#fff;
+  font-size:10px;font-weight:800;letter-spacing:3px;text-shadow:0 2px 10px #180027;
+  animation:nexvessScrollFloat 1.8s ease-in-out infinite;
+}
+.nexvess-scroll-down b{font-size:25px;line-height:1;color:#e3baff}
+@keyframes nexvessScrollFloat{0%,100%{translate:0 0}50%{translate:0 8px}}
+@media(max-width:600px){
+ .refHero{background-position:center center!important}
+ .nexvess-hero-copy{top:25%;width:90%}
+ .nexvess-hero-eyebrow{font-size:10px;letter-spacing:3px}
+ .nexvess-hero-copy h1{font-size:clamp(31px,9vw,46px);letter-spacing:-.8px}
+ .nexvess-hero-typing{font-size:14px;margin-top:14px}
+ .nexvess-scroll-down{bottom:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ .nexvess-scroll-down,.nexvess-hero-typing i,.refHero::before{animation:none!important}
+}
+</style>
+<script id="nexvess-hero-typing-animation">
+(function(){
+ const el=document.getElementById('nexvessTypingLine'); if(!el)return;
+ const phrases=['Smart solutions for every kitchen','Make everyday cooking effortless','Style meets everyday convenience','Upgrade your kitchen, every day'];
+ let phrase=0,letter=0,deleting=false;
+ function tick(){
+  const word=phrases[phrase];
+  el.textContent=word.slice(0,letter);
+  if(!deleting && letter<word.length){letter++;setTimeout(tick,58);return;}
+  if(!deleting){deleting=true;setTimeout(tick,1450);return;}
+  if(letter>0){letter--;setTimeout(tick,28);return;}
+  deleting=false;phrase=(phrase+1)%phrases.length;setTimeout(tick,320);
+ }
+ tick();
+})();
+</script>
 </head>
 <body>
 <div class="top">₹99 fixed delivery • Online payment only • COD unavailable</div>
@@ -363,7 +434,12 @@ input::placeholder,textarea::placeholder{color:#cbb7d9!important}
 <a class="refHot refMenu" href="#products" aria-label="Menu"></a>
 <a class="refHot refShop" href="#products" aria-label="Shop Products"></a>
 <a class="refHot refCombos" href="#combos" aria-label="Explore Combos"></a>
-<div class="nexvess-hero-typing" aria-live="polite"><span id="nexvessTypingLine">Smart solutions for every kitchen</span><i aria-hidden="true"></i></div>
+<div class="nexvess-hero-copy">
+  <div class="nexvess-hero-eyebrow">WELCOME TO NEXVESS</div>
+  <h1>Kitchen Essentials,<br><span>Made Better.</span></h1>
+  <div class="nexvess-hero-typing" aria-live="polite"><span id="nexvessTypingLine">Smart solutions for every kitchen</span><i aria-hidden="true"></i></div>
+</div>
+<a class="nexvess-scroll-down" href="#products" aria-label="Scroll down to explore products"><span>SCROLL DOWN</span><b aria-hidden="true">↓</b></a>
 </header>
 <div class="trust"><div class="container trustin"><div class="trustItem">✓ <span><b>Curated</b>Practical products</span></div><div class="trustItem">✓ <span><b>Secure checkout</b>Simple order flow</span></div><div class="trustItem">✓ <span><b>₹99 delivery</b>Fixed charge</span></div><div class="trustItem">✓ <span><b>Support</b>WhatsApp available</span></div></div></div>
 <section class="section" id="products"><div class="container"><div class="sectionHead"><div><div class="kicker">Shop collection</div><h2>Individual Products</h2></div><p>Choose an individual kitchen essential or build a better-value combo. Product photos stay separate — each item has its own card.</p></div><div class="search"><input id="search" placeholder="Search products…" oninput="renderProducts()"><select id="sort" aria-label="Sort products" onchange="renderProducts()"><option value="featured">Sort: Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="az">Name: A to Z</option></select></div><div class="chips"><button class="chip active" data-cat="all" onclick="setCat('all',this)">All</button><button class="chip" data-cat="storage" onclick="setCat('storage',this)">Storage</button><button class="chip" data-cat="spice" onclick="setCat('spice',this)">Spice</button><button class="chip" data-cat="cleaning" onclick="setCat('cleaning',this)">Cleaning</button><button class="chip" data-cat="tools" onclick="setCat('tools',this)">Tools</button></div><div class="grid" id="productGrid" style="margin-top:22px"></div></div></section>
