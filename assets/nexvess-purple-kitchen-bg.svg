@@ -1,33 +1,74 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1500">
 <defs>
- <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#251034"/><stop offset=".55" stop-color="#4a1b67"/><stop offset="1" stop-color="#21102f"/></linearGradient>
- <linearGradient id="cab" x2="0" y2="1"><stop stop-color="#431067"/><stop offset="1" stop-color="#180026"/></linearGradient>
- <linearGradient id="board" x2="1" y2="1"><stop stop-color="#9b5a57"/><stop offset="1" stop-color="#4a233d"/></linearGradient>
- <linearGradient id="counter" x2="0" y2="1"><stop stop-color="#271033"/><stop offset="1" stop-color="#09000f"/></linearGradient>
- <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
- <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+ <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+  <stop stop-color="#160020"/><stop offset=".48" stop-color="#26003d"/><stop offset="1" stop-color="#4c1674"/>
+ </linearGradient>
+ <linearGradient id="cabinet" x1="0" y1="0" x2="0" y2="1">
+  <stop stop-color="#3a1054"/><stop offset=".55" stop-color="#1d082e"/><stop offset="1" stop-color="#100019"/>
+ </linearGradient>
+ <linearGradient id="board" x1="0" y1="0" x2="1" y2="1">
+  <stop stop-color="#ad6d72"/><stop offset=".48" stop-color="#764052"/><stop offset="1" stop-color="#3b1c38"/>
+ </linearGradient>
+ <linearGradient id="counter" x1="0" y1="0" x2="0" y2="1">
+  <stop stop-color="#2b0b3d"/><stop offset=".32" stop-color="#180021"/><stop offset="1" stop-color="#08000e"/>
+ </linearGradient>
+ <linearGradient id="towel" x1="0" y1="0" x2="1" y2="1">
+  <stop stop-color="#85519e"/><stop offset=".5" stop-color="#3b1557"/><stop offset="1" stop-color="#1d092d"/>
+ </linearGradient>
+ <radialGradient id="purpleGlow">
+  <stop stop-color="#c24dff" stop-opacity=".95"/><stop offset=".38" stop-color="#8c24c7" stop-opacity=".58"/><stop offset="1" stop-color="#4a0877" stop-opacity="0"/>
+ </radialGradient>
+ <linearGradient id="reflection" x1="0" y1="0" x2="0" y2="1">
+  <stop stop-color="#b34cff" stop-opacity=".34"/><stop offset="1" stop-color="#6e1eaa" stop-opacity="0"/>
+ </linearGradient>
+ <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="24"/></filter>
+ <filter id="smallGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
 </defs>
-<rect width="900" height="1500" fill="url(#bg)"/>
-<rect x="520" y="0" width="380" height="780" fill="url(#cab)" opacity=".55"/>
-<path d="M520 0V770M780 0V770" stroke="#100018" stroke-width="10" opacity=".55"/>
-<path d="M520 510L900 390" stroke="#0c0014" stroke-width="24" opacity=".8"/>
-<path d="M650 585H900" stroke="#d35cff" stroke-width="13" opacity=".8" filter="url(#glow)"/>
-<path d="M650 585H900" stroke="#b83cff" stroke-width="5" opacity=".65"/>
-<g opacity=".96" filter="url(#soft)">
- <path d="M635 840Q650 800 690 800H770Q800 810 800 845V1190H635Z" fill="url(#board)"/>
- <circle cx="715" cy="828" r="11" fill="#18001f"/>
- <rect x="770" y="930" width="112" height="280" rx="12" fill="#34203e"/>
- <path d="M792 955L804 855Q807 835 820 855L835 955Z" fill="#b3a7c7"/>
- <path d="M824 955L837 840Q840 820 853 840L866 955Z" fill="#c7bfd8"/>
- <rect x="525" y="1080" width="180" height="115" rx="18" fill="#7d3e88" opacity=".7"/>
- <rect x="550" y="1005" width="145" height="90" rx="16" fill="#a35b9c" opacity=".7"/>
+<!-- dark modern kitchen wall -->
+<rect width="900" height="1500" fill="url(#wall)"/>
+<rect x="545" y="0" width="355" height="785" fill="url(#cabinet)" opacity=".8"/>
+<path d="M545 0V780M755 0V780M895 0V780" stroke="#0b0014" stroke-width="9" opacity=".65"/>
+<path d="M555 510L900 360" stroke="#0a0012" stroke-width="24" opacity=".75"/>
+<path d="M560 515L900 370" stroke="#4c176e" stroke-width="4" opacity=".25"/>
+<!-- purple under-cabinet lighting -->
+<ellipse cx="780" cy="615" rx="250" ry="125" fill="url(#purpleGlow)" filter="url(#glow)"/>
+<path d="M610 585H900" stroke="#cf55ff" stroke-width="18" opacity=".55" filter="url(#glow)"/>
+<path d="M610 585H900" stroke="#b941f5" stroke-width="5" opacity=".85"/>
+<!-- countertop backsplash shadow -->
+<rect x="0" y="1110" width="900" height="390" fill="url(#counter)"/>
+<path d="M0 1128H900" stroke="#a13ac9" stroke-width="12" opacity=".42" filter="url(#glow)"/>
+<path d="M0 1125H900" stroke="#8d36ad" stroke-width="3" opacity=".48"/>
+<!-- chopping board -->
+<g filter="url(#soft)">
+ <path d="M665 820Q670 785 705 780L785 780Q825 788 826 825L826 1165Q825 1195 798 1204L674 1192Q646 1187 648 1155Z" fill="url(#board)"/>
+ <ellipse cx="744" cy="815" rx="9" ry="6" fill="#28102d" opacity=".8"/>
+ <path d="M680 860Q740 845 800 866M674 1120Q750 1140 812 1118" stroke="#d28c92" stroke-width="3" opacity=".16"/>
 </g>
-<rect x="0" y="1180" width="900" height="320" fill="url(#counter)"/>
-<path d="M0 1190H900" stroke="#7e3c9d" stroke-width="5" opacity=".55" filter="url(#glow)"/>
-<path d="M0 1190H900" stroke="#8e48a8" stroke-width="2" opacity=".35"/>
-<g opacity=".9" filter="url(#soft)">
- <path d="M-40 1245Q80 1190 200 1250L285 1350Q180 1405 40 1370Z" fill="#4a1d66"/>
- <path d="M-15 1260L220 1360M-5 1290L240 1380M20 1235L260 1335" stroke="#a56cc1" stroke-width="7" opacity=".5"/>
+<!-- knife block and knife silhouettes -->
+<g filter="url(#soft)">
+ <path d="M786 935L805 820Q809 799 820 819L835 935Z" fill="#b9b0c7"/>
+ <path d="M824 935L846 805Q849 788 861 807L875 935Z" fill="#d3c9dc"/>
+ <path d="M858 935L879 838Q883 822 893 840L900 935Z" fill="#9e91b2"/>
+ <rect x="770" y="925" width="130" height="290" rx="13" fill="#21132e" opacity=".9"/>
+ <path d="M790 950H880" stroke="#bda9c8" stroke-width="4" opacity=".2"/>
 </g>
-<rect width="900" height="1500" fill="#1a0028" opacity=".035"/>
+<!-- small herb pot -->
+<g filter="url(#soft)">
+ <path d="M535 1080Q590 1050 646 1080L632 1170H550Z" fill="#9a4a9e"/>
+ <path d="M548 1080H637L628 1100H556Z" fill="#c17bc3"/>
+ <ellipse cx="590" cy="1070" rx="70" ry="28" fill="#261033"/>
+ <path d="M590 1070Q545 1025 520 1010Q548 1000 575 1045Q575 1000 594 978Q610 1018 595 1050Q620 1010 655 1015Q632 1050 600 1070Z" fill="#314c39"/>
+</g>
+<!-- folded purple kitchen cloth at lower left -->
+<g filter="url(#soft)">
+ <path d="M-45 1240Q45 1185 150 1220Q220 1230 275 1320L220 1400Q115 1425 5 1370L-35 1320Z" fill="url(#towel)"/>
+ <path d="M-15 1260Q90 1230 210 1310M-25 1290Q90 1260 245 1340M-15 1325Q95 1300 230 1375" fill="none" stroke="#b68acb" stroke-width="8" opacity=".32"/>
+ <path d="M10 1240Q100 1208 175 1250" fill="none" stroke="#d5b0e8" stroke-width="4" opacity=".2"/>
+</g>
+<!-- glossy counter reflections -->
+<path d="M570 1130L740 1130L850 1500H660Z" fill="url(#reflection)" opacity=".7"/>
+<path d="M0 1180H900" stroke="#6d278e" stroke-width="2" opacity=".35"/>
+<path d="M620 1215L750 1500" stroke="#a33ed2" stroke-width="18" opacity=".12" filter="url(#glow)"/>
+<rect width="900" height="1500" fill="#13001f" opacity=".10"/>
 </svg>
