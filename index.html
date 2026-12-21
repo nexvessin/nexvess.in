@@ -703,4 +703,28 @@ function buyCombo(i){
 
 
 document.addEventListener('DOMContentLoaded',()=>{renderProducts();renderCombos();observeReveals();sync();});
-</script></body></html>
+</script><script id="nexvess-hero-typewriter">
+(function(){
+ const el=document.getElementById('nexvessTypedText');
+ if(!el)return;
+ const phrases=['Kitchen Essentials, Made Better','Smart Solutions for Every Kitchen','Make Everyday Cooking Better'];
+ let phrase=0,index=0,deleting=false;
+ function tick(){
+  const current=phrases[phrase];
+  if(!deleting){
+   index=Math.min(index+1,current.length);
+   el.textContent=current.slice(0,index);
+   if(index===current.length){deleting=true;setTimeout(tick,1900);return;}
+   setTimeout(tick,72);
+  }else{
+   index=Math.max(0,index-1);
+   el.textContent=current.slice(0,index);
+   if(index===0){deleting=false;phrase=(phrase+1)%phrases.length;setTimeout(tick,380);return;}
+   setTimeout(tick,34);
+  }
+ }
+ el.textContent='';
+ setTimeout(tick,500);
+})();
+</script>
+</body></html>
