@@ -205,6 +205,50 @@ body{overflow-x:hidden}
 </style>
 
 <style>.aboutLogoFill img{display:block;width:100%;height:100%;object-fit:cover!important}</style>
+
+<style id="nexvess-animated-hero">
+/* Soft animated purple atmosphere; original hero artwork remains visible */
+.refHero{isolation:isolate}
+.refHero::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 14% 22%,rgba(190,120,255,.20),transparent 34%),
+    radial-gradient(ellipse at 86% 72%,rgba(116,42,205,.18),transparent 36%),
+    linear-gradient(115deg,rgba(25,0,48,.04),rgba(126,55,190,.10),rgba(25,0,48,.04));
+  background-size:160% 160%;animation:nexvessBgFlow 14s ease-in-out infinite alternate;
+}
+@keyframes nexvessBgFlow{
+  0%{background-position:0% 20%;opacity:.55}
+  50%{background-position:100% 70%;opacity:.9}
+  100%{background-position:35% 100%;opacity:.65}
+}
+.refHero .refHot{z-index:3}
+.refHero .refScroll{
+  border-radius:999px;
+  animation:nexvessScrollPulse 1.8s ease-in-out infinite;
+  outline:1px solid rgba(255,255,255,.32);
+  outline-offset:-5px;
+}
+.refHero .refScroll::after{
+  content:"↓";position:absolute;left:50%;bottom:7%;transform:translateX(-50%);
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  color:#fff;font:700 25px/1 Inter,Arial,sans-serif;
+  background:rgba(42,8,75,.48);border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 0 0 0 rgba(222,190,255,.45);
+  animation:nexvessArrowBounce 1.35s ease-in-out infinite;
+}
+@keyframes nexvessScrollPulse{
+  0%,100%{transform:translateY(0);filter:drop-shadow(0 0 0 rgba(215,175,255,0))}
+  50%{transform:translateY(5px);filter:drop-shadow(0 5px 12px rgba(215,175,255,.45))}
+}
+@keyframes nexvessArrowBounce{
+  0%,100%{transform:translate(-50%,0);box-shadow:0 0 0 0 rgba(222,190,255,.38)}
+  55%{transform:translate(-50%,7px);box-shadow:0 0 0 10px rgba(222,190,255,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .refHero::before,.refHero .refScroll,.refHero .refScroll::after{animation:none!important}
+}
+</style>
 </head>
 <body>
 <div class="top">₹99 fixed delivery • Online payment only • COD unavailable</div>
