@@ -254,6 +254,15 @@ async function saveSettings(){
  homepageSettings=homepage;msg('Website settings published to cloud. Refresh the storefront to see changes.');
 }
 function go(page){document.querySelectorAll('[id^="page-"]').forEach(x=>x.classList.add('hidden'));$('page-'+page).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('crumb').textContent=page[0].toUpperCase()+page.slice(1);$('side').classList.remove('open');if(page==='orders')renderOrders()}
+function handleNativeBack(){
+ const openModal=document.querySelector('.modalback.open');
+ if(openModal){openModal.classList.remove('open');return true}
+ const side=$('side');
+ if(side&&side.classList.contains('open')){side.classList.remove('open');return true}
+ const visiblePage=[...document.querySelectorAll('[id^="page-"]')].find(x=>!x.classList.contains('hidden'));
+ if(visiblePage&&visiblePage.id!=='page-overview'){go('overview');return true}
+ return false
+}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));$('menuBtn').onclick=()=>$('side').classList.toggle('open');
 function closeModal(id){$(id).classList.remove('open')}
 (async()=>{const {data:{session}}=await sb.auth.getSession();if(session)await checkOwner(session.user)})();
