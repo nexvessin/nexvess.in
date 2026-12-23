@@ -328,7 +328,7 @@ function productSVG(kind,variant=0){
    Example: img:'images/product-1.jpg',images:['images/product-1.jpg','images/product-2.jpg']
    Keep images:[] for now. The gallery, thumbnails and swipe are already ready.
 */
-const products=[
+let products=[
 {id:'trash',name:'Hanging Trash Bin',mrp:999,price:599,cat:'storage',img:'',images:[],rating:4.7,reviews:128,desc:'Space-saving hanging bin for everyday kitchen waste.',details:'A practical hanging bin designed to keep daily kitchen waste organised while saving counter and floor space.',features:['Hanging design saves space','Easy to clean','Suitable for everyday kitchen use'],specs:{Material:'Durable plastic',Use:'Kitchen waste storage',Colour:'As shown in product image'}},
 {id:'spice6',name:'6 Pcs Spice Container Set',mrp:699,price:449,cat:'spice',img:'',images:[],rating:4.6,reviews:94,desc:'Compact spice containers for neat and easy kitchen organisation.',details:'Keep frequently used spices together in a compact set that makes cooking and storage more convenient.',features:['Compact storage','Easy access while cooking','Neat kitchen organisation'],specs:{Pieces:'6 containers',Use:'Spices and dry ingredients',Colour:'As shown in product image'}},
 {id:'spice12',name:'12 Pcs Spice Container Set',mrp:999,price:699,cat:'spice',img:'',images:[],rating:4.7,reviews:156,desc:'A larger spice storage set for organised everyday cooking.',details:'A practical 12-piece set for keeping more spices and dry ingredients arranged in one place.',features:['12-piece storage solution','Helps reduce clutter','Convenient for daily cooking'],specs:{Pieces:'12 containers',Use:'Spices and dry ingredients',Colour:'As shown in product image'}},
@@ -336,7 +336,7 @@ const products=[
 {id:'knife',name:'Kitchen Knife Set',mrp:699,price:429,cat:'tools',img:'',images:[],rating:4.5,reviews:87,desc:'Useful kitchen knives for everyday preparation tasks.',details:'A handy knife set for common kitchen preparation and cutting tasks.',features:['Everyday kitchen utility','Easy to store','Suitable for routine food preparation'],specs:{Use:'Kitchen preparation',Care:'Wash and dry after use',Colour:'As shown in product image'}},
 {id:'wipe',name:'Cleaning Wipe',mrp:399,price:229,cat:'cleaning',img:'',images:[],rating:4.6,reviews:73,desc:'Reusable cleaning wipe for quick kitchen surface cleaning.',details:'A convenient cleaning accessory for wiping everyday spills and maintaining kitchen surfaces.',features:['Useful for daily cleaning','Reusable with proper care','Helps keep surfaces tidy'],specs:{Use:'Kitchen surface cleaning',Care:'Wash according to care instructions',Colour:'As shown in product image'}}
 ];
-const combos=[
+let combos=[
 {name:'Kitchen Starter Combo',price:1999,items:['trash','spice12','wipe','knife'],tag:'COMBO 01',desc:'A practical starter bundle with everyday kitchen storage, spice organisation, cleaning and cutting essentials.',features:['4 useful kitchen products','Better-value bundle for everyday use','Suitable for a new or upgraded kitchen'],rating:0,reviews:0},
 {name:'Kitchen Pro Combo',price:2399,items:['trash','spice24','wipe','knife'],tag:'COMBO 02',desc:'A larger all-round kitchen bundle with extra spice storage and everyday essentials.',features:['4-piece kitchen bundle','24-piece spice storage included','Useful for regular home cooking'],rating:0,reviews:0},
 {name:'Spice Lover Combo',price:1899,items:['spice6','spice12','spice24'],tag:'COMBO 03',desc:'A dedicated spice-storage bundle for keeping different spices and dry ingredients organised.',features:['3 spice container sets','Multiple storage sizes','Designed for organised spice storage'],rating:0,reviews:0},
@@ -561,5 +561,71 @@ function buyCombo(i){
 }
 
 
-document.addEventListener('DOMContentLoaded',()=>{renderProducts();renderCombos();observeReveals();sync();});
+
+async function loadLiveCatalog(){
+  try{
+    const loadLibrary=url=>new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src=url;script.onload=resolve;script.onerror=()=>reject(new Error('Could not load catalogue connection'));
+      document.head.appendChild(script);
+    });
+    if(!window.supabase?.createClient){
+      try{await loadLibrary('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.js')}
+      catch(e){await loadLibrary('https://unpkg.com/@supabase/supabase-js@2.89.0/dist/umd/supabase.js')}
+    }
+    const client=window.supabase.createClient(
+      'https://yreahjcqqqjyvwmctktj.supabase.co',
+      'sb_publishable_Es2vNGSoK7DbA09gAgBpfg_SXe8aPR9'
+    );
+    const [productResult,comboResult,itemResult]=await Promise.all([
+      client.from('products').select('*').eq('is_active',true).order('created_at',{ascending:true}),
+      client.from('combos').select('*').eq('is_active',true).order('created_at',{ascending:true}),
+      client.from('combo_items').select('combo_id,product_id,quantity')
+    ]);
+    if(productResult.error)throw productResult.error;
+    if(comboResult.error)throw comboResult.error;
+    if(itemResult.error)throw itemResult.error;
+    const productKeys={
+      'Hanging Trash Bin':'trash',
+      '6 Pcs Spice Container Set':'spice6',
+      '12 Pcs Spice Container Set':'spice12',
+      '24 Pcs Spice Container Set':'spice24',
+      'Kitchen Knife Set':'knife',
+      'Cleaning Wipe':'wipe'
+    };
+    const fallbackProducts=new Map(products.map(p=>[p.name,p]));
+    const dbProductKeys=new Map();
+    const liveProducts=(productResult.data||[]).map(row=>{
+      const old=fallbackProducts.get(row.name)||{};
+      const key=productKeys[row.name]||row.id;
+      dbProductKeys.set(row.id,key);
+      return {...old,id:key,name:row.name,mrp:Number(row.compare_at_price??row.price),
+        price:Number(row.price),cat:row.category||old.cat||'all',img:row.image_url||old.img||'',
+        images:old.images||[],desc:row.description||old.desc||'',details:old.details||row.description||'',
+        features:old.features||[],specs:old.specs||{}};
+    });
+    const itemsByCombo=new Map();
+    (itemResult.data||[]).forEach(item=>{
+      const key=dbProductKeys.get(item.product_id);
+      if(!key)return;
+      if(!itemsByCombo.has(item.combo_id))itemsByCombo.set(item.combo_id,[]);
+      for(let n=0;n<Math.max(1,Number(item.quantity)||1);n++)itemsByCombo.get(item.combo_id).push(key);
+    });
+    const fallbackCombos=new Map(combos.map(c=>[c.name,c]));
+    const liveCombos=(comboResult.data||[]).map((row,index)=>{
+      const old=fallbackCombos.get(row.name)||{};
+      return {...old,name:row.name,price:Number(row.price),desc:row.description||old.desc||'',
+        img:row.image_url||old.img||'',items:itemsByCombo.get(row.id)||old.items||[],
+        tag:old.tag||('COMBO '+String(index+1).padStart(2,'0')),
+        features:old.features||[],rating:old.rating||0,reviews:old.reviews||0};
+    });
+    if(liveProducts.length)products=liveProducts;
+    if(liveCombos.length)combos=liveCombos;
+    renderProducts();renderCombos();renderWishlist();sync();
+  }catch(error){
+    console.warn('NEXVESS live catalogue unavailable; showing saved catalogue.',error);
+  }
+}
+
+document.addEventListener('DOMContentLoaded',()=>{renderProducts();renderCombos();observeReveals();sync();loadLiveCatalog();});
 </script></body></html>
