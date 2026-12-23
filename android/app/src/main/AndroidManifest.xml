@@ -3,7 +3,7 @@
     <application
         android:allowBackup="false"
         android:label="OWNER STUDIO"
-        android:icon="@drawable/nexvess_logo"
+        android:icon="@drawable/nexvess_owner_icon"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="false">
         <activity
