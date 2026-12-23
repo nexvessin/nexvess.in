@@ -675,6 +675,10 @@ document.addEventListener('DOMContentLoaded',()=>{renderProducts();renderCombos(
    apply(h,d);
   }catch(e){console.warn('NEXVESS website settings unavailable; using saved defaults.',e)}
  });
+ const baseSync=window.sync;
+ if(typeof baseSync==='function'){
+  window.sync=function(){baseSync();const subtotal=cart.reduce((a,x)=>a+x.price*x.qty,0);const fee=subtotal?config.fee:0;const deliveryEl=document.getElementById('delivery'),totalEl=document.getElementById('total');if(deliveryEl)deliveryEl.textContent=money(fee);if(totalEl)totalEl.textContent=money(subtotal+fee)};
+ }
  window.sendOrder=sendOrderWithSettings;
 })();
 </script></body></html>
