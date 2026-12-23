@@ -90,8 +90,24 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) webView.goBack();
-        else super.onBackPressed();
+        if (webView == null) {
+            super.onBackPressed();
+            return;
+        }
+        // Let the web app close dialogs/drawers and return to its dashboard
+        // before Android is allowed to close the activity.
+        webView.evaluateJavascript(
+            "(function(){"
+            + "if(window.handleNativeBack){return window.handleNativeBack()?'handled':'exit';}"
+            + "return 'exit';"
+            + "})()",
+            value -> {
+                if ("\\"exit\\"".equals(value)) {
+                    if (webView != null && webView.canGoBack()) webView.goBack();
+                    else MainActivity.super.onBackPressed();
+                }
+            }
+        );
     }
 
     @Override
