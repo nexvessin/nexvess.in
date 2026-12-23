@@ -105,7 +105,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installProm
 $('installBtn').onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').classList.add('hidden')};
 window.addEventListener('appinstalled',()=>{$('installBtn').classList.add('hidden');msg('NEXVESS Owner App installed')});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
-(async()=>{const {data:{session}}=await sb.auth.getSession();if(session)await checkOwner(session.user)})();
+(async()=>{showAuth('Enter your approved owner email to receive a fresh one-time code.');const {error}=await sb.auth.signOut({scope:'local'});if(error)$('authMsg').textContent='Could not clear the previous session: '+error.message;})();
 }catch(err){
  const msg='Owner app could not start: '+(err?.message||'Please check your internet connection and refresh.');
  const el=document.getElementById('authMsg');if(el)el.textContent=msg;
