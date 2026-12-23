@@ -643,9 +643,9 @@ document.addEventListener('DOMContentLoaded',()=>{renderProducts();renderCombos(
   document.body.style.backgroundSize=images.background?'cover':'';
   document.body.style.backgroundPosition=images.background?'center':'';
   document.body.style.backgroundAttachment=images.background?'fixed':'';
-  const hero=document.querySelector('.hero');
+  const hero=document.querySelector('.refHero,.hero');
   if(hero){hero.style.backgroundImage=images.hero?'linear-gradient(135deg,rgba(36,16,68,.42),rgba(67,32,107,.48)),url("'+images.hero+'")':'';hero.style.backgroundSize=images.hero?'cover':'';hero.style.backgroundPosition=images.hero?'center':'';}
-  document.querySelectorAll('.brand img').forEach(img=>{if(!img.dataset.defaultSrc)img.dataset.defaultSrc=img.src;if(images.logo)img.src=images.logo;else if(img.dataset.defaultSrc)img.src=img.dataset.defaultSrc;});
+  document.querySelectorAll('.brand img,.aboutLogoFill img,.footLogoPlaceholder img').forEach(img=>{if(!img.dataset.defaultSrc)img.dataset.defaultSrc=img.src;if(images.logo)img.src=images.logo;else if(img.dataset.defaultSrc)img.src=img.dataset.defaultSrc;});
   const top=document.querySelector('.top');
   if(top)top.textContent='₹'+config.fee.toLocaleString('en-IN')+' '+config.label+' · Online payment only · '+config.codText;
   const badge=document.querySelector('.trustItem:nth-child(3) b');
