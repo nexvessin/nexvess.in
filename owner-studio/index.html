@@ -167,7 +167,7 @@ function msg(s){$('toast').textContent=s;$('toast').classList.add('show');setTim
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function money(v){return '₹'+Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:2})}
 function showAuth(message){$('authView').classList.remove('hidden');$('appView').classList.add('hidden');if(message)$('authMsg').textContent=message}
-function showApp(user){$('authView').classList.add('hidden');$('appView').classList.remove('hidden');$('ownerEmail').textContent=user.email||'OWNER';go('overview');renderGraphs();loadAll().then(()=>{refreshStats();requestAnimationFrame(renderGraphs)});startOrderRealtime()}
+function showApp(user){$('authView').classList.add('hidden');$('appView').classList.remove('hidden');$('ownerEmail').textContent=user.email||'OWNER';go('overview');renderGraphs();setTimeout(renderGraphs,250);loadAll().then(()=>{refreshStats();requestAnimationFrame(renderGraphs);setTimeout(renderGraphs,500)});startOrderRealtime()}
 $('loginForm').onsubmit=async e=>{
  e.preventDefault();
  const email=$('email').value.trim(),password=$('password').value;
@@ -225,20 +225,28 @@ async function loadSettings(){
  ['background','hero','logo'].forEach(k=>{const img=$(k+'ImagePreview');if(imgs[k]||k==='logo'){img.src=imgs[k]||'owner-logo.jpg';img.classList.remove('hidden')}else{img.removeAttribute('src');img.classList.add('hidden')}});
 }
 function renderGraphs(){
- const revenue=$('revenueChart'),orderBox=$('ordersChart');if(!revenue||!orderBox)return;
- const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(6-i));return d});
- const labels=days.map(d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}));
- const totals=days.map(d=>orders.filter(o=>{const x=new Date(o.created_at);return x.toDateString()===d.toDateString()&&['confirmed','shipped','delivered'].includes(o.status)}).reduce((v,o)=>v+Number(o.total||0),0));
- const counts=days.map(d=>orders.filter(o=>new Date(o.created_at).toDateString()===d.toDateString()).length);
- const draw=(el,values,isMoney)=>{
-  const max=Math.max(1,...values),total=values.reduce((a,b)=>a+b,0);
-  const summary=isMoney?money(total):String(total);
-  el.innerHTML='<div class="graphSummary"><strong>'+summary+'</strong><span>Last 7 days total</span></div><div class="graphBars">'+values.map((v,i)=>{
-   const height=Math.max(v?8:3,Math.round(v/max*132));
-   return '<div class="graphCol"><span class="graphValue">'+(isMoney?money(v):v)+'</span><div class="graphTrack"><i style="height:'+height+'px"></i></div><small>'+labels[i]+'</small></div>';
-  }).join('')+'</div>';
- };
- draw(revenue,totals,true);draw(orderBox,counts,false);
+ const revenue=$('revenueChart'),orderBox=$('ordersChart');
+ if(!revenue||!orderBox)return;
+ try{
+  const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(6-i));return d});
+  const labels=days.map(d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}));
+  const validOrders=Array.isArray(orders)?orders:[];
+  const totals=days.map(d=>validOrders.filter(o=>{const x=new Date(o.created_at);return !isNaN(x)&&x.toDateString()===d.toDateString()&&['confirmed','shipped','delivered'].includes(String(o.status||'').toLowerCase())}).reduce((v,o)=>v+Number(o.total||0),0));
+  const counts=days.map(d=>validOrders.filter(o=>{const x=new Date(o.created_at);return !isNaN(x)&&x.toDateString()===d.toDateString()}).length);
+  const draw=(el,values,isMoney)=>{
+   const max=Math.max(1,...values),total=values.reduce((a,b)=>a+b,0);
+   el.style.display='block';el.style.visibility='visible';el.style.minHeight='245px';
+   el.innerHTML='<div class="graphSummary"><strong>'+ (isMoney?money(total):String(total)) +'</strong><span>Last 7 days total</span></div><div class="graphBars">'+values.map((v,i)=>{
+    const height=Math.max(v?8:4,Math.round(v/max*132));
+    return '<div class="graphCol"><span class="graphValue">'+(isMoney?money(v):v)+'</span><div class="graphTrack"><i style="height:'+height+'px"></i></div><small>'+labels[i]+'</small></div>';
+   }).join('')+'</div>';
+  };
+  draw(revenue,totals,true);draw(orderBox,counts,false);
+ }catch(err){
+  revenue.innerHTML='<div class="empty">Revenue chart could not load.</div>';
+  orderBox.innerHTML='<div class="empty">Orders chart could not load.</div>';
+  console.error('NEXVESS graph error',err);
+ }
 }
 window.addEventListener('resize',()=>{if($('page-overview')&&!$('page-overview').classList.contains('hidden'))renderGraphs()});
 
