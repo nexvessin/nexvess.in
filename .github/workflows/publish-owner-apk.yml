@@ -7,6 +7,7 @@ on:
       - '.github/workflows/publish-owner-apk.yml'
       - 'android/**'
       - 'owner-studio/**'
+      - 'owner-app/**'
       - 'logo.jpg'
 
 permissions:
@@ -45,12 +46,12 @@ jobs:
       - name: Publish APK to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: owner-app-v1.0.5
-          name: OWNER STUDIO v1.0.5
+          tag_name: owner-app-v1.0.6
+          name: OWNER STUDIO v1.0.6
           body: |
             OWNER STUDIO Android app.
             
-            Note: This version wraps the live Owner App website and requires an internet connection.
+            This release opens the legacy NEXVESS Owner App dashboard with App Control and Website Editor. An internet connection is required.
           files: android/app/build/outputs/apk/debug/app-debug.apk
           fail_on_unmatched_files: true
           make_latest: true
