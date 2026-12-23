@@ -570,7 +570,7 @@ async function loadLiveCatalog(){
       'sb_publishable_Es2vNGSoK7DbA09gAgBpfg_SXe8aPR9'
     );
     const [productResult,comboResult,itemResult]=await Promise.all([
-      client.from('products').select('*').eq('is_active',true).order('created_at',{ascending:true}),
+      client.from('products').select('*').eq('is_active',true).not('name','ilike','%knife%').order('created_at',{ascending:true}),
       client.from('combos').select('*').eq('is_active',true).order('created_at',{ascending:true}),
       client.from('combo_items').select('combo_id,product_id,quantity')
     ]);
