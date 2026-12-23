@@ -37,10 +37,6 @@ jobs:
           mkdir -p android/app/src/main/res/drawable-nodpi
           cp logo.jpg android/app/src/main/res/drawable-nodpi/nexvess_logo.jpg
 
-      - name: Install OWNER STUDIO cover as launcher icon
-        run: |
-          cp android/app/src/main/res/drawable-nodpi/nexvess_owner_icon.jpg android/app/src/main/res/drawable-nodpi/nexvess_owner_icon.jpg
-
       - name: Build APK
         uses: gradle/gradle-build-action@v3
         with:
