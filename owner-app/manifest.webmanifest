@@ -1,12 +1,12 @@
 {
-  "name": "NEXVESS Owner App",
-  "short_name": "NEXVESS Owner",
-  "description": "Private NEXVESS business control centre",
+  "name": "OWNER STUDIO · NEXVESS",
+  "short_name": "OWNER STUDIO",
+  "description": "NEXVESS private store control centre",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f7f5fa",
+  "background_color": "#1b0831",
   "theme_color": "#241044",
   "icons": [
     {
