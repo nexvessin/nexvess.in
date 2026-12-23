@@ -1,7 +1,8 @@
-# NEXVESS OWNER Android app
+# OWNER STUDIO Android app
 
-This Android project builds an installable APK that opens the secured NEXVESS Owner dashboard in an Android WebView. An internet connection is required for the live dashboard and Supabase sync.
+The Android wrapper opens the live NEXVESS Owner Studio:
+https://nexvessin.github.io/nexvess.in/owner-studio/
 
-APK build workflow configured for Android 35.
+The app requires an internet connection. The WebView supports image selection so approved owners can upload website, product and combo images through Supabase Storage.
 
-Build retry.
+Build with the repository's GitHub Actions workflow.
