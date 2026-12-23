@@ -103,7 +103,24 @@ html,body,.shell,.main,.content{background:#160526!important;color:#fff}
 <div class="head"><div><div class="eyebrow">STORE CONFIGURATION</div><h1>Website Editor</h1><p>Edit homepage content, brand colours, images and checkout delivery details.</p></div></div>
 <div class="panel"><div class="panelhead"><h3>Homepage content</h3></div>
 <div class="grid2"><div class="field"><label>Store tagline</label><input id="tagline" value="Kitchen Essentials, Made Better"></div><div class="field"><label>Hero heading</label><input id="heroHeading" placeholder="Kitchen Essentials, Made Better"></div></div>
-<div class="field"><label>Announcement text</label><input id="announcement" placeholder="Optional announcement shown in the top bar"></div></div>
+<div class="field"><label>Announcement text</label><input id="announcement" placeholder="Optional announcement shown in the top bar"></div>
+<div class="panel"><div class="panelhead"><h3>Storefront text editor</h3><span class="muted">Edit visible website wording</span></div><div class="grid2">
+<div class="field"><label>Products section title</label><input id="copyProductsTitle"></div>
+<div class="field"><label>Products section description</label><textarea id="copyProductsDescription" rows="2"></textarea></div>
+<div class="field"><label>Combos section title</label><input id="copyCombosTitle"></div>
+<div class="field"><label>Combos section description</label><textarea id="copyCombosDescription" rows="2"></textarea></div>
+<div class="field"><label>About section title</label><input id="copyAboutTitle"></div>
+<div class="field"><label>About section description</label><textarea id="copyAboutDescription" rows="3"></textarea></div>
+<div class="field"><label>Footer description</label><textarea id="copyFooterDescription" rows="2"></textarea></div>
+<div class="field"><label>Top / footer COD message</label><input id="codText"></div>
+<div class="field"><label>Payment heading</label><input id="paymentTitle"></div>
+<div class="field"><label>Payment instructions</label><textarea id="paymentText" rows="3"></textarea></div>
+<div class="field"><label>QR heading</label><input id="qrTitle"></div>
+<div class="field"><label>QR instructions</label><textarea id="qrHint" rows="2"></textarea></div>
+<div class="field"><label>Payment confirmation checkbox text</label><input id="paidText"></div>
+<div class="field"><label>Order button text</label><input id="orderButtonText"></div>
+<div class="field"><label>Order confirmation note</label><textarea id="orderNotice" rows="2"></textarea></div>
+</div></div></div>
 <div class="panel"><div class="panelhead"><h3>Brand colour palette</h3><span class="tag">NEXVESS Brand Guidelines</span></div>
 <div class="grid2">
 <div class="field"><label>Deep Purple · #241044 (Page background)</label><input id="themePageBg" type="color" value="#241044"></div>
@@ -122,7 +139,7 @@ html,body,.shell,.main,.content{background:#160526!important;color:#fff}
 <div class="field"><label>Website logo image</label><input id="logoImageFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="uploadSiteImage('logo',this)"><img id="logoImagePreview" class="asset-preview hidden" alt="Logo preview"><button type="button" class="btn danger" onclick="clearSiteImage('logo')">Delete logo image</button></div>
 </div><p class="muted" style="font-size:11px">Images are stored in Supabase Storage. Upload, delete and save to publish.</p></div>
 <div class="panel"><div class="panelhead"><h3>Delivery & checkout</h3></div>
-<div class="field"><label>Delivery fee (₹)</label><input id="delivery" type="number" min="0" step="1" value="49"></div>
+<div class="grid2"><div class="field"><label>Delivery fee (₹)</label><input id="delivery" type="number" min="0" step="1" value="49"></div><div class="field"><label>Delivery label</label><input id="deliveryLabel" value="Fixed delivery"></div></div>
 <div class="grid2">
 <div class="field"><label>House / house number label</label><input id="addressHouse" value="House Name / House Number"></div>
 <div class="field"><label>Street / place label</label><input id="addressStreet" value="Street / Place Name"></div>
@@ -191,6 +208,12 @@ async function loadSettings(){
  const v=homepageSettings,t=v.theme||{},a=v.addressFields||{},imgs=v.images||{};
  $('tagline').value=v.tagline||'Kitchen Essentials, Made Better';
  $('heroHeading').value=v.heroHeading||'';$('announcement').value=v.announcement||'';
+ const copy=v.copy||{};
+ const defaults={productsTitle:'Individual Products',productsDescription:'Choose an individual kitchen essential or build a better-value combo. Product photos stay separate — each item has its own card.',combosTitle:'Combo Sets',combosDescription:'Ten ready-made combinations using the NEXVESS collection. Pick the set that fits your kitchen.',aboutTitle:'Useful products. Clean experience.',aboutDescription:'NEXVESS.IN is built around practical kitchen accessories, straightforward pricing and a clean shopping experience. Our visual direction follows a white + purple system with simple cards, clear calls-to-action and consistent product photography.',footerDescription:'Kitchen Essentials, Made Better. Smart & practical kitchen accessories.',paymentTitle:'Payment: PhonePe QR / Scan & Pay',paymentText:'COD is not available. Pay the exact order total using the PhonePe QR below. Payment is manually verified before the order is treated as paid.',qrTitle:'Scan & Pay with PhonePe',qrHint:'After completing payment, tap Place Order on WhatsApp below. Your payment will be checked manually.',paidText:'I have completed the exact payment by scanning the PhonePe QR.',orderButtonText:'Place Order on WhatsApp',orderNotice:'Order details will be prepared and sent to NEXVESS WhatsApp for confirmation.'};
+ ['productsTitle','productsDescription','combosTitle','combosDescription','aboutTitle','aboutDescription','footerDescription'].forEach(k=>{$('copy'+k[0].toUpperCase()+k.slice(1)).value=copy[k]??defaults[k]});
+ ['paymentTitle','paymentText','qrTitle','qrHint','paidText','orderButtonText','orderNotice'].forEach(k=>$(k).value=copy[k]??defaults[k]);
+ $('codText').value=d?.value?.codText??'COD unavailable';
+ $('deliveryLabel').value=d?.value?.label||'Fixed delivery';
  $('themePageBg').value=t.pageBg||'#241044';$('themeHeroBg').value=t.heroBg||'#43206B';
  $('themeAccent').value=t.accent||'#6B42A0';$('themeText').value=t.text||'#FFFFFF';
  $('themeCardBg').value=t.cardBg||'#43206B';$('themeNavBg').value=t.navBg||'#241044';
@@ -285,8 +308,11 @@ async function saveSettings(){
  const theme={pageBg:$('themePageBg').value,heroBg:$('themeHeroBg').value,accent:$('themeAccent').value,text:$('themeText').value,cardBg:$('themeCardBg').value,navBg:$('themeNavBg').value,muted:$('themeMuted').value,border:$('themeBorder').value};
  const addressFields={house:$('addressHouse').value.trim(),street:$('addressStreet').value.trim(),area:$('addressArea').value.trim(),city:$('addressCity').value.trim(),state:$('addressState').value.trim(),pin:$('addressPin').value.trim()};
  if(Object.values(addressFields).some(x=>!x)){msg('Please enter all delivery address labels.');return}
- const homepage={...homepageSettings,tagline:$('tagline').value.trim()||'Kitchen Essentials, Made Better',heroHeading:$('heroHeading').value.trim(),announcement:$('announcement').value.trim(),theme,addressFields,images:homepageSettings.images||{},assets:homepageSettings.assets||{}};
- const {error}=await sb.from('site_settings').upsert([{key:'homepage',value:homepage},{key:'delivery',value:{fee:Math.max(0,Number($('delivery').value)||0),label:'Fixed delivery'}}]);
+ const copy={...homepageSettings.copy};
+ ['productsTitle','productsDescription','combosTitle','combosDescription','aboutTitle','aboutDescription','footerDescription'].forEach(k=>copy[k]=$('copy'+k[0].toUpperCase()+k.slice(1)).value.trim());
+ ['paymentTitle','paymentText','qrTitle','qrHint','paidText','orderButtonText','orderNotice'].forEach(k=>copy[k]=$(k).value.trim());
+ const homepage={...homepageSettings,tagline:$('tagline').value.trim()||'Kitchen Essentials, Made Better',heroHeading:$('heroHeading').value.trim(),announcement:$('announcement').value.trim(),theme,addressFields,copy,images:homepageSettings.images||{},assets:homepageSettings.assets||{}};
+ const {error}=await sb.from('site_settings').upsert([{key:'homepage',value:homepage},{key:'delivery',value:{fee:Math.max(0,Number($('delivery').value)||0),label:$('deliveryLabel').value.trim()||'Fixed delivery',codText:$('codText').value.trim()}}]);
  if(error){msg(error.message);return}
  homepageSettings=homepage;msg('Website settings published to cloud. Refresh the storefront to see changes.');
 }
