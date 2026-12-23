@@ -9,6 +9,7 @@ on:
       - 'owner-studio/**'
       - 'owner-app/**'
       - 'logo.jpg'
+      - 'android/app/src/main/res/drawable-nodpi/nexvess_owner_icon.jpg'
 
 permissions:
   contents: write
@@ -36,6 +37,10 @@ jobs:
           mkdir -p android/app/src/main/res/drawable-nodpi
           cp logo.jpg android/app/src/main/res/drawable-nodpi/nexvess_logo.jpg
 
+      - name: Install OWNER STUDIO cover as launcher icon
+        run: |
+          cp android/app/src/main/res/drawable-nodpi/nexvess_owner_icon.jpg android/app/src/main/res/drawable-nodpi/nexvess_owner_icon.jpg
+
       - name: Build APK
         uses: gradle/gradle-build-action@v3
         with:
@@ -46,8 +51,8 @@ jobs:
       - name: Publish APK to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: owner-app-v1.0.6
-          name: OWNER STUDIO v1.0.6
+          tag_name: owner-app-v1.0.7
+          name: OWNER STUDIO v1.0.7
           body: |
             OWNER STUDIO Android app.
             
