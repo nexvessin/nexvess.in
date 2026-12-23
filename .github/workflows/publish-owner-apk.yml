@@ -27,6 +27,12 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
+      - name: Install original square NEXVESS logo
+        run: |
+          mkdir -p android/app/src/main/res/mipmap-xxxhdpi
+          base64 --decode android/owner-icon.jpg.b64 > android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.jpg
+          file android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.jpg
+
       - name: Build APK
         uses: gradle/gradle-build-action@v3
         with:
@@ -37,8 +43,8 @@ jobs:
       - name: Publish APK to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: owner-app-v1.0.0
-          name: NEXVESS OWNER v1.0.0
+          tag_name: owner-app-v1.0.1
+          name: NEXVESS OWNER v1.0.1
           body: |
             NEXVESS OWNER Android app.
             
