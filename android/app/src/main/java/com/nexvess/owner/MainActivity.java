@@ -102,7 +102,7 @@ public class MainActivity extends Activity {
             + "return 'exit';"
             + "})()",
             value -> {
-                if ("\\"exit\\"".equals(value)) {
+                if (value != null && value.contains("exit")) {
                     if (webView != null && webView.canGoBack()) webView.goBack();
                     else MainActivity.super.onBackPressed();
                 }
