@@ -49,8 +49,15 @@ th{color:#c7afd9;border-color:#563477}td{border-color:#42245e;color:#f0e5fa}
 <div class="modalback" id="comboModal"><div class="modal"><div class="modalhead"><h2>Create Combo</h2><button class="x" onclick="closeModal('comboModal')">✕</button></div><form id="comboForm"><input type="hidden" id="cId"><div class="field"><label>Combo name *</label><input id="cName" required></div><div class="field"><label>Description</label><textarea id="cDesc"></textarea></div><div class="grid2"><div class="field"><label>Selling price (₹)</label><input id="cPrice" type="number" min="0" required></div><div class="field"><label>Image URL</label><input id="cImage" type="url"></div></div><div class="actions"><button class="btn primary">Save combo</button></div></form></div></div>
 <div class="modalback" id="expenseModal"><div class="modal"><div class="modalhead"><h2>Add Expense</h2><button class="x" onclick="closeModal('expenseModal')">✕</button></div><form id="expenseForm"><div class="field"><label>Expense title</label><input id="eTitle" required></div><div class="grid2"><div class="field"><label>Amount (₹)</label><input id="eAmount" type="number" min=".01" step=".01" required></div><div class="field"><label>Date</label><input id="eDate" type="date" required></div></div><div class="field"><label>Notes</label><textarea id="eNotes"></textarea></div><button class="btn primary">Save expense</button></form></div></div>
 <div class="modalback" id="orderModal"><div class="modal"><div class="modalhead"><h2>Order details</h2><button class="x" onclick="closeModal('orderModal')">✕</button></div><div id="orderDetail"></div></div></div><div class="toast" id="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0"></script>
+<script src="https://unpkg.com/@supabase/supabase-js@2.89.0/dist/umd/supabase.js"></script>
 <script>
+document.getElementById('loginForm').addEventListener('submit',function(e){
+ if(!window.supabase || !window.supabase.createClient){
+  e.preventDefault();
+  document.getElementById('authMsg').textContent='Login service could not load. Check internet, then refresh this page.';
+ }
+});
+
 const SUPABASE_URL='https://yreahjcqqqjyvwmctktj.supabase.co';
 const SUPABASE_KEY='sb_publishable_Es2vNGSoK7DbA09gAgBpfg_SXe8aPR9';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
