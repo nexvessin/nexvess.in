@@ -20,7 +20,7 @@ public class MainActivity extends Activity {
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
     private static final int FILE_CHOOSER_REQUEST = 1001;
-    private static final String OWNER_URL = "https://nexvessin.github.io/nexvess.in/owner-studio/";
+    private static final String OWNER_URL = "https://nexvessin.github.io/nexvess.in/owner-app/";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
