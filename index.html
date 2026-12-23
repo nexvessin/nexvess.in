@@ -205,6 +205,29 @@ body{overflow-x:hidden}
 </style>
 
 <style>.aboutLogoFill img{display:block;width:100%;height:100%;object-fit:cover!important}</style>
+
+<style>
+/* Restore readable hero copy and navigation controls over the supplied background */
+.refHero{background-color:#17002e!important}
+.refHero .nexHeroContent{position:absolute;z-index:8;left:50%;top:34%;transform:translateX(-50%);width:min(760px,88%);text-align:center;color:#fff}
+.refHero .nexHeroContent h1{margin:0;font-size:clamp(42px,7vw,76px);line-height:1.04;letter-spacing:-2.5px;font-weight:800}
+.refHero .nexHeroContent h1 span{color:#d9a2ff}
+.refHero .nexHeroContent p{max-width:560px;margin:24px auto 0;font-size:clamp(15px,2vw,20px);line-height:1.6;color:#f4eafa}
+.refHero .nexHeroButtons{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:34px}
+.refHero .nexHeroButtons a{width:min(345px,82vw);min-height:58px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:18px;font-size:17px;font-weight:750;text-decoration:none}
+.refHero .nexHeroPrimary{background:#d39aff;color:#23003b}
+.refHero .nexHeroSecondary{border:2px solid #d39aff;color:#fff;background:rgba(28,0,48,.28)}
+.refHero .nexScrollDown{position:absolute;z-index:9;bottom:22px;left:50%;transform:translateX(-50%);width:42px;height:58px;border:2px solid #d9a2ff;border-radius:22px;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:30px;line-height:1}
+@media(max-width:600px){
+ .refHero .nexHeroContent{top:31%;width:90%}
+ .refHero .nexHeroContent h1{font-size:clamp(39px,10vw,55px);letter-spacing:-1.7px}
+ .refHero .nexHeroContent p{margin-top:20px;font-size:16px;line-height:1.55}
+ .refHero .nexHeroButtons{margin-top:28px;gap:12px}
+ .refHero .nexHeroButtons a{min-height:54px;font-size:16px}
+ .refHero .nexScrollDown{bottom:18px}
+}
+</style>
+
 </head>
 <body>
 <div class="top">₹99 fixed delivery • Online payment only • COD unavailable</div>
@@ -217,7 +240,16 @@ body{overflow-x:hidden}
 <a class="refHot refShop" href="#products" aria-label="Shop Products"></a>
 <a class="refHot refCombos" href="#combos" aria-label="Explore Combos"></a>
 <a class="refHot refScroll" href="#products" aria-label="Scroll down"></a>
-</header>
+
+<div class="nexHeroContent">
+  <h1>Kitchen essentials,<br><span>made better.</span></h1>
+  <p>Smart, practical accessories and value-packed combo sets designed to make everyday kitchen life simpler.</p>
+  <div class="nexHeroButtons">
+    <a class="nexHeroPrimary" href="#products">Shop Products <span aria-hidden="true">→</span></a>
+    <a class="nexHeroSecondary" href="#combos">Explore Combos</a>
+  </div>
+</div>
+<a class="nexScrollDown" href="#products" aria-label="Scroll down"><span>⌄</span></a></header>
 <div class="trust"><div class="container trustin"><div class="trustItem">✓ <span><b>Curated</b>Practical products</span></div><div class="trustItem">✓ <span><b>Secure checkout</b>Simple order flow</span></div><div class="trustItem">✓ <span><b>₹99 delivery</b>Fixed charge</span></div><div class="trustItem">✓ <span><b>Support</b>WhatsApp available</span></div></div></div>
 <section class="section" id="products"><div class="container"><div class="sectionHead"><div><div class="kicker">Shop collection</div><h2>Individual Products</h2></div><p>Choose an individual kitchen essential or build a better-value combo. Product photos stay separate — each item has its own card.</p></div><div class="search"><input id="search" placeholder="Search products…" oninput="renderProducts()"><select id="sort" aria-label="Sort products" onchange="renderProducts()"><option value="featured">Sort: Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="az">Name: A to Z</option></select></div><div class="chips"><button class="chip active" data-cat="all" onclick="setCat('all',this)">All</button><button class="chip" data-cat="storage" onclick="setCat('storage',this)">Storage</button><button class="chip" data-cat="spice" onclick="setCat('spice',this)">Spice</button><button class="chip" data-cat="cleaning" onclick="setCat('cleaning',this)">Cleaning</button><button class="chip" data-cat="tools" onclick="setCat('tools',this)">Tools</button></div><div class="grid" id="productGrid" style="margin-top:22px"></div></div></section>
 <section class="section combo" id="combos"><div class="container"><div class="sectionHead"><div><div class="kicker">Save with more</div><h2>Combo Sets</h2></div><p>Ten ready-made combinations using the NEXVESS collection. Pick the set that fits your kitchen.</p></div><div class="grid" id="comboGrid"></div></div></section>
