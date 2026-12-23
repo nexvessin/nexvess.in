@@ -122,7 +122,7 @@ footer{background:#0d001c!important}
 .detailQty{display:flex;align-items:center;gap:10px;margin:16px 0}
 .detailQty button{width:34px;height:34px;border:0;border-radius:8px;background:#7b2cbf;color:#fff;font-size:20px;cursor:pointer}
 .detailQty strong{min-width:24px;text-align:center}
-.detailActions{display:flex;gap:10px;flex-wrap:wrap}
+.detailActions{display:flex;gap:10px;flex-wrap:wrap;position:sticky;bottom:0;z-index:20;background:#241044;padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:14px;border-top:1px solid rgba(255,255,255,.14);box-shadow:0 -10px 22px rgba(20,5,35,.28)}
 .detailActions button{flex:1;min-width:150px;padding:13px 16px;border:0;border-radius:12px;font-weight:800;cursor:pointer}
 .detailAdd{background:#9d4edd;color:#fff}.detailBuy{background:#e0aaff;color:#241044}
 .detailExtra{border-top:1px solid rgba(255,255,255,.15);margin-top:28px;padding-top:22px}
@@ -277,7 +277,7 @@ body{overflow-x:hidden}
         </div>
         <div class="detailActions">
           <button class="detailAdd" onclick="detailAddToCart()">Add to Cart</button>
-          <button class="detailBuy" onclick="detailBuyNow()">Order Now</button>
+          <button class="detailBuy" onclick="detailBuyNow()">Buy Now</button>
         </div>
       </section>
     </div>
@@ -363,7 +363,6 @@ function renderProducts(){
     <h3 onclick="openProductDetail('${p.id}')" class="clickableProductName">${p.name}</h3>
     <p>${p.desc}</p><div class="price"><span class="old">${money(p.mrp)}</span><span class="new">${money(p.price)}</span></div>
     <div style="display:flex;gap:8px"><button class="add" onclick="event.stopPropagation();add('${p.id}')">Add to Cart</button><button class="iconbtn" onclick="event.stopPropagation();wish('${p.id}')" aria-label="Wishlist">${wishlist.some(x=>x.key==='product:'+p.id)?'♥':'♡'}</button></div>
-    <button class="btn" style="width:100%;margin-top:8px;background:var(--d);color:#fff" onclick="event.stopPropagation();direct('${p.id}')">Order Now</button>
     </div></article>`).join('')||'<p style="color:var(--muted)">No matching products.</p>';
   observeReveals();
 }
